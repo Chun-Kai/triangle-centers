@@ -6,23 +6,24 @@
 <meta name="author" content="阿Ken老師KenMath製作">
 <title>三角形的三心・三段考前掃雷 5 題急救包｜阿Ken老師KenMath製作</title>
 <style>
+  /* 集中管理全站色碼，方便日後微調背景與主題色 */
   :root {
-    --bg: #f7f3eb;
-    --card: #fffdf9;
-    --text: #1e293b;
-    --muted: #5a6577;
-    --border: #dfd7ca;
-    --primary: #2c4a6e;
-    --primary-soft: #eaf0f6;
-    --primary-dark: #1f3652;
-    --accent: #a84a2f;
-    --accent-soft: #fbf0ec;
-    --accent-border: #d98266;
-    --green: #2d6a4f;
-    --green-soft: #eaf4ee;
-    --green-border: #74b092;
+    --bg: #FAF9F5;           /* 溫潤學術講義底色 */
+    --surface: #FFFFFF;      /* 主卡片純白底色 */
+    --surface-soft: #F3F1EA; /* 柔和次要底色 */
+    --ink: #1F2933;          /* 主文字深色 */
+    --muted: #52606D;        /* 輔助說明文字 */
+    --accent: #1B5E63;       /* 主強調色（沈穩青綠） */
+    --accent-soft: #E6F1F1;  /* 主強調淺底 */
+    --aux: #B45309;          /* 輔助線／提示色（琥珀棕） */
+    --aux-soft: #FEF3E2;     /* 輔助提示淺底 */
+    --ok: #2F6F4E;           /* 正確回饋綠 */
+    --ok-soft: #EAF5EF;      /* 正確回饋淺底 */
+    --bad: #B42318;          /* 錯誤／陷阱提醒紅 */
+    --bad-soft: #FDECEA;     /* 錯誤回饋淺底 */
+    --border: #DFDBD0;       /* 邊框細線色 */
     --radius: 16px;
-    --shadow: 0 2px 14px rgba(30, 41, 59, 0.06);
+    --shadow: 0 2px 12px rgba(31, 41, 51, 0.05);
     --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
     --font-sans: "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   }
@@ -36,9 +37,9 @@
     margin: 0;
     padding: 0;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: var(--font-sans);
-    line-height: 1.68;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -48,12 +49,12 @@
 
   /* 頂部 Hero 區 */
   .hero {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
     padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 14px;
   }
 
-  .hero-brand-row {
+  .hero-badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -64,8 +65,8 @@
   .brand-badge {
     display: inline-flex;
     align-items: center;
-    background: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    color: #FFFFFF;
     font-size: 12.5px;
     font-weight: 800;
     padding: 4px 12px;
@@ -73,12 +74,12 @@
     letter-spacing: 0.03em;
   }
 
-  .hero-badge {
+  .scope-badge {
     display: inline-flex;
     align-items: center;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #ecc6b8;
+    background: var(--aux-soft);
+    color: var(--aux);
+    border: 1px solid #F3D1A0;
     font-size: 12px;
     font-weight: 800;
     padding: 3px 11px;
@@ -89,56 +90,22 @@
     font-family: var(--font-serif);
     font-size: 24px;
     font-weight: 900;
-    margin: 0 0 8px;
     line-height: 1.35;
-    color: var(--text);
-  }
-
-  .hero-subtitle {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--primary);
     margin: 0 0 8px;
+    color: var(--ink);
   }
 
   .hero-desc {
     font-size: 14.5px;
-    color: #334155;
+    color: var(--muted);
     margin: 0 0 12px;
   }
 
-  .hero-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .pill {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary-dark);
-    background: var(--primary-soft);
-    border: 1px solid #cfdbe7;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  /* 黏貼式進度與分頁導覽列 */
-  .sticky-nav {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(247, 243, 235, 0.96);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+  .hero-progress {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 10px 14px;
-  }
-
-  .sticky-inner {
-    max-width: 720px;
-    margin: 0 auto;
   }
 
   .progress-row {
@@ -147,41 +114,48 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
-    color: var(--primary-dark);
-  }
-
-  .progress-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    color: var(--accent);
+    margin-bottom: 6px;
   }
 
   .progress-track {
     width: 100%;
-    height: 7px;
-    background: #e4dccf;
+    height: 8px;
+    background: var(--surface-soft);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 10px;
   }
 
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--primary), #4f79a8);
+    background: linear-gradient(90deg, var(--accent), #2C8086);
     border-radius: 999px;
-    transition: width 0.35s ease;
+    transition: width 0.3s ease;
+  }
+
+  /* 黏貼式分頁導覽列 */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
   }
 
   .tabs-scroll {
+    max-width: 760px;
+    margin: 0 auto;
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-bottom: 2px;
   }
 
   .tabs-scroll::-webkit-scrollbar {
@@ -194,45 +168,40 @@
     padding: 0 14px;
     border-radius: 999px;
     border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 4px;
-    transition: all 0.2s ease;
     white-space: nowrap;
-  }
-
-  .tab-btn:active {
-    transform: scale(0.97);
+    transition: all 0.18s ease;
   }
 
   .tab-btn.active {
-    background: var(--primary);
-    color: #fffdf9;
-    border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(44, 74, 110, 0.24);
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(27, 94, 99, 0.22);
   }
 
   .tab-btn.done:not(.active) {
-    border-color: var(--green-border);
-    background: var(--green-soft);
-    color: var(--green);
+    background: var(--ok-soft);
+    border-color: #9CC7AF;
+    color: var(--ok);
   }
 
   /* 主容器與卡片 */
   .container {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
     padding: 16px 14px 48px;
   }
 
   .card {
-    background: var(--card);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px 16px;
@@ -245,7 +214,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .tag {
@@ -253,46 +222,46 @@
     align-items: center;
     font-size: 12px;
     font-weight: 800;
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
   .tag-q {
-    background: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .tag-core {
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
   .tag-diff {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-  }
-
-  .tag-warn {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #ecc6b8;
+    background: var(--surface-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
   }
 
   .q-title {
     font-family: var(--font-serif);
     font-size: 20px;
     font-weight: 900;
-    margin: 2px 0 10px;
-    color: var(--text);
-    line-height: 1.38;
+    margin: 4px 0 10px;
+    line-height: 1.35;
+    color: var(--ink);
   }
 
   .q-text {
     font-size: 16px;
     margin: 0 0 16px;
-    color: var(--text);
+    color: var(--ink);
     line-height: 1.72;
   }
 
   /* SVG 幾何圖區 */
   .svg-card {
-    background: #faf7f2;
+    background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 12px 10px;
@@ -312,15 +281,19 @@
   .svg-card svg text {
     font-family: var(--font-sans);
     paint-order: stroke;
-    stroke: #faf7f2;
+    stroke: #FFFFFF;
     stroke-width: 3.5px;
     stroke-linejoin: round;
     stroke-linecap: round;
   }
 
+  .svg-card svg .no-halo {
+    stroke: none;
+  }
+
   .aux-layer {
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.28s ease;
     pointer-events: none;
   }
 
@@ -333,30 +306,31 @@
     min-height: 44px;
     padding: 8px 18px;
     border-radius: 12px;
-    border: 1.5px solid var(--primary);
-    background: var(--card);
-    color: var(--primary);
+    border: 1.5px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
   }
 
   .aux-toggle-btn.on {
-    background: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    color: #FFFFFF;
   }
 
-  .aux-note {
-    font-size: 12.5px;
+  .svg-caption {
+    font-size: 13px;
     color: var(--muted);
     margin: 8px 0 0;
+    line-height: 1.5;
   }
 
-  /* 內容區塊 */
+  /* 區塊分隔 */
   .block {
     border-top: 1px dashed var(--border);
     padding-top: 16px;
@@ -375,15 +349,15 @@
     font-size: 15.5px;
     font-weight: 800;
     margin: 0;
-    color: var(--primary-dark);
+    color: var(--accent);
   }
 
   .step-badge {
     font-size: 12px;
     font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid #ecc6b8;
+    color: var(--aux);
+    background: var(--aux-soft);
+    border: 1px solid #F3D1A0;
     padding: 2px 9px;
     border-radius: 999px;
   }
@@ -392,8 +366,8 @@
   .quiz-prompt {
     font-size: 14.5px;
     font-weight: 700;
-    color: #334155;
     margin: 0 0 10px;
+    color: var(--ink);
   }
 
   .quiz-grid {
@@ -402,7 +376,7 @@
     gap: 8px;
   }
 
-  @media (min-width: 500px) {
+  @media (min-width: 520px) {
     .quiz-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -413,58 +387,53 @@
     padding: 10px 12px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 14.5px;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
-    transition: all 0.18s ease;
     line-height: 1.4;
-  }
-
-  .quiz-btn:active {
-    transform: scale(0.985);
+    transition: all 0.16s ease;
   }
 
   .quiz-btn.is-correct {
-    border-color: var(--green);
-    background: var(--green-soft);
-    color: #1b4332;
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    color: #1D4A33;
   }
 
   .quiz-btn.is-wrong {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: #7c2d12;
+    background: var(--bad-soft);
+    border-color: var(--bad);
+    color: #7A1810;
   }
 
   .feedback-box {
     margin-top: 10px;
-    padding: 12px 14px;
+    padding: 11px 14px;
     border-radius: 12px;
     font-size: 14px;
-    line-height: 1.62;
-    animation: fadeIn 0.25s ease;
+    line-height: 1.6;
   }
 
   .feedback-box.ok {
-    background: var(--green-soft);
-    border-left: 4px solid var(--green);
-    color: #1b4332;
+    background: var(--ok-soft);
+    border-left: 4px solid var(--ok);
+    color: #1D4A33;
   }
 
-  .feedback-box.warn {
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-    color: #7c2d12;
+  .feedback-box.bad {
+    background: var(--bad-soft);
+    border-left: 4px solid var(--bad);
+    color: #7A1810;
   }
 
-  /* 蘇格拉底 3 段引導 */
+  /* 蘇格拉底 3 段逐段引導 */
   .hint-stack {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .hint-unlock-btn {
@@ -472,38 +441,36 @@
     min-height: 46px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1.5px solid var(--accent-border);
-    background: var(--accent-soft);
-    color: var(--accent);
+    border: 1.5px solid #E5B97E;
+    background: var(--aux-soft);
+    color: var(--aux);
     font-size: 14.5px;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.18s ease;
   }
 
   .hint-item {
-    background: var(--accent-soft);
-    border: 1px solid #ecc6b8;
-    border-left: 4px solid var(--accent);
+    background: var(--aux-soft);
+    border: 1px solid #F3D1A0;
+    border-left: 4px solid var(--aux);
     border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 15px;
-    color: #5c2718;
-    animation: fadeIn 0.25s ease;
+    padding: 11px 14px;
+    font-size: 14.5px;
+    color: #6B3105;
   }
 
   .hint-item small {
     display: block;
     font-size: 12px;
     font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 3px;
+    color: var(--aux);
+    margin-bottom: 2px;
   }
 
   .hint-actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .text-link-btn {
@@ -513,8 +480,7 @@
     font-size: 13px;
     font-weight: 700;
     text-decoration: underline;
-    min-height: 40px;
-    padding: 4px 8px;
+    padding: 6px 8px;
     cursor: pointer;
   }
 
@@ -524,30 +490,28 @@
     min-height: 46px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1.5px solid var(--primary);
-    background: var(--card);
-    color: var(--primary);
+    border: 1.5px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
     font-size: 14.5px;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
 
   .sol-btn.open {
-    background: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    color: #FFFFFF;
   }
 
   .sol-box {
-    margin-top: 12px;
-    background: var(--primary-soft);
-    border: 1px solid #c6d5e5;
-    border-left: 4px solid var(--primary);
+    margin-top: 10px;
+    background: var(--accent-soft);
+    border: 1px solid #BED9DA;
+    border-left: 4px solid var(--accent);
     border-radius: 12px;
     padding: 14px;
-    font-size: 15px;
-    color: #1e293b;
-    animation: fadeIn 0.25s ease;
+    font-size: 14.5px;
+    color: var(--ink);
   }
 
   .sol-box p {
@@ -562,9 +526,9 @@
   .save-status {
     font-size: 12px;
     font-weight: 700;
-    color: var(--green);
+    color: var(--ok);
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease;
   }
 
   .save-status.show {
@@ -572,7 +536,7 @@
   }
 
   .reflect-wrap {
-    background: #faf6ee;
+    background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px;
@@ -582,20 +546,20 @@
     display: block;
     font-size: 13.5px;
     font-weight: 800;
-    color: var(--primary-dark);
-    margin-bottom: 6px;
+    color: var(--ink);
+    margin-bottom: 5px;
   }
 
   .reflect-input {
     width: 100%;
-    min-height: 70px;
+    min-height: 68px;
     padding: 10px 12px;
     border-radius: 10px;
     border: 1.5px solid var(--border);
-    background: #fffdf9;
-    color: var(--text);
+    background: var(--surface);
+    color: var(--ink);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.5;
     resize: vertical;
     margin-bottom: 12px;
@@ -607,10 +571,10 @@
 
   .reflect-input:focus {
     outline: none;
-    border-color: var(--primary);
+    border-color: var(--accent);
   }
 
-  /* 分頁按鈕 */
+  /* 上／下一題 */
   .pager-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -622,18 +586,17 @@
     min-height: 46px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: var(--shadow);
   }
 
   .pager-btn.next {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--primary-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .pager-btn:disabled {
@@ -648,100 +611,108 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .summary-table {
+  .summary-table, .cheat-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13.5px;
-    min-width: 580px;
+    min-width: 560px;
   }
 
-  .summary-table th,
-  .summary-table td {
-    border: 1px solid var(--border);
-    padding: 10px 9px;
-    vertical-align: top;
-    text-align: left;
-  }
-
-  .summary-table th {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .summary-row-click {
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-
-  .summary-row-click:hover {
-    background: #faf6ee;
-  }
-
-  .status-pill {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .status-ok {
-    background: var(--green-soft);
-    color: var(--green);
-  }
-
-  .status-wrong {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .status-todo {
-    background: #f1ede4;
-    color: var(--muted);
-  }
-
-  .empty-note {
-    color: #94a3b8;
-    font-style: italic;
-  }
-
-  .cheat-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    min-width: 540px;
-  }
-
-  .cheat-table th,
-  .cheat-table td {
+  .summary-table th, .summary-table td,
+  .cheat-table th, .cheat-table td {
     border: 1px solid var(--border);
     padding: 9px 10px;
     vertical-align: top;
     text-align: left;
   }
 
+  .summary-table th {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
   .cheat-table th {
-    background: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    color: #FFFFFF;
     font-weight: 800;
   }
 
   .cheat-table td:first-child {
+    background: var(--surface-soft);
     font-weight: 800;
-    background: #faf6ee;
-    color: var(--primary-dark);
+    color: var(--accent);
     white-space: nowrap;
   }
 
-  /* 操作列與列印防呆提示 */
+  .summary-row-click {
+    cursor: pointer;
+  }
+
+  .summary-row-click:hover {
+    background: var(--surface-soft);
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-ok { background: var(--ok-soft); color: var(--ok); }
+  .status-bad { background: var(--bad-soft); color: var(--bad); }
+  .status-todo { background: var(--surface-soft); color: var(--muted); }
+
+  .jump-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #BED9DA;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .empty-note {
+    color: #8895A2;
+    font-style: italic;
+  }
+
+  .note-summary-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--surface-soft);
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .note-summary-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .note-summary-item h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--accent);
+  }
+
+  .note-summary-item p {
+    margin: 3px 0;
+  }
+
+  /* 操作按鈕群 */
   .action-group {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
   .btn-action {
@@ -749,49 +720,45 @@
     min-height: 46px;
     border-radius: 12px;
     border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 15px;
     font-weight: 800;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
   }
 
   .btn-action.primary {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fffdf9;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
   }
 
   .btn-action.danger {
-    background: var(--accent-soft);
-    border-color: #ecc6b8;
-    color: var(--accent);
+    background: var(--bad-soft);
+    border-color: #EBC3BF;
+    color: var(--bad);
   }
 
   .print-fallback-hint {
-    background: var(--accent-soft);
-    border: 1px solid #ecc6b8;
-    border-left: 4px solid var(--accent);
+    background: var(--aux-soft);
+    border: 1px solid #F3D1A0;
+    border-left: 4px solid var(--aux);
     border-radius: 10px;
     padding: 10px 12px;
     font-size: 13.5px;
-    color: #5c2718;
+    color: #6B3105;
     line-height: 1.55;
   }
 
   .inline-confirm {
-    background: var(--accent-soft);
-    border: 1.5px solid var(--accent-border);
+    background: var(--bad-soft);
+    border: 1.5px solid #E5A49D;
     border-radius: 12px;
     padding: 14px;
     text-align: center;
     font-size: 14px;
     font-weight: 700;
-    color: #5c2718;
+    color: #7A1810;
   }
 
   .confirm-btns {
@@ -810,15 +777,15 @@
   }
 
   .btn-yes {
-    background: var(--accent);
-    border: 1.5px solid var(--accent);
-    color: #fffdf9;
+    background: var(--bad);
+    border: 1.5px solid var(--bad);
+    color: #FFFFFF;
   }
 
   .btn-no {
-    background: var(--card);
+    background: var(--surface);
     border: 1.5px solid var(--border);
-    color: var(--text);
+    color: var(--ink);
   }
 
   /* 頁尾（螢幕與列印皆顯示） */
@@ -828,7 +795,7 @@
     font-weight: 700;
     color: var(--muted);
     margin-top: 24px;
-    padding: 12px 10px 0;
+    padding-top: 12px;
     border-top: 1px solid var(--border);
   }
 
@@ -838,8 +805,8 @@
     left: 50%;
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%) translateY(16px);
-    background: var(--text);
-    color: #fffdf9;
+    background: var(--ink);
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
     padding: 10px 18px;
@@ -847,7 +814,7 @@
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.24s ease;
+    transition: all 0.22s ease;
     z-index: 100;
     max-width: 90vw;
     text-align: center;
@@ -858,12 +825,7 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* 列印專用區塊 */
+  /* 列印專用視圖 */
   .print-only {
     display: none;
   }
@@ -880,30 +842,25 @@
     }
 
     body {
-      background: #ffffff;
-      color: #1e293b;
+      background: #FFFFFF;
+      color: #1F2933;
       padding: 0;
     }
 
     .no-print,
+    .hero,
     .sticky-nav,
     #main-view,
     .toast {
       display: none !important;
     }
 
-    .hero {
-      display: none !important;
-    }
-
     .print-only {
       display: block !important;
-      max-width: 100%;
-      margin: 0 auto;
     }
 
     .print-header {
-      border-bottom: 2.5px solid #2c4a6e;
+      border-bottom: 2.5px solid #1B5E63;
       padding-bottom: 8px;
       margin-bottom: 14px;
     }
@@ -912,22 +869,22 @@
       font-family: var(--font-serif);
       font-size: 20px;
       margin: 0 0 4px;
-      color: #1e293b;
+      color: #1F2933;
     }
 
-    .print-author {
-      font-size: 13px;
-      font-weight: 800;
-      color: #2c4a6e;
+    .print-header p {
       margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1B5E63;
     }
 
     .print-item {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #CBD5E1;
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 12px;
-      background: #fffdf9;
+      background: #FFFFFF;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -935,7 +892,7 @@
     .print-item h3 {
       margin: 0 0 6px;
       font-size: 15px;
-      color: #1e293b;
+      color: #1F2933;
     }
 
     .print-item p {
@@ -947,6 +904,8 @@
     .print-svg {
       max-width: 310px;
       margin: 8px auto;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .print-svg .aux-layer {
@@ -954,21 +913,21 @@
     }
 
     .print-notes {
-      border-top: 1px dashed #94a3b8;
+      border-top: 1px dashed #94A3B8;
       margin-top: 8px;
       padding-top: 6px;
       font-size: 12px;
     }
 
     .print-line {
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid #CBD5E1;
       min-height: 18px;
       padding: 2px 0;
       margin-bottom: 4px;
     }
 
     .print-summary-card {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #CBD5E1;
       border-radius: 10px;
       padding: 12px;
       margin-top: 12px;
@@ -980,7 +939,7 @@
       font-family: var(--font-serif);
       font-size: 15.5px;
       margin: 0 0 8px;
-      color: #2c4a6e;
+      color: #1B5E63;
     }
 
     .print-summary-card table {
@@ -989,21 +948,20 @@
       font-size: 11.5px;
     }
 
-    .print-summary-card th,
-    .print-summary-card td {
-      border: 1px solid #cbd5e1;
+    .print-summary-card th, .print-summary-card td {
+      border: 1px solid #CBD5E1;
       padding: 5px 6px;
       text-align: left;
       vertical-align: top;
     }
 
     .print-summary-card th {
-      background: #eaf0f6;
-      color: #1f3652;
+      background: #E6F1F1;
+      color: #1B5E63;
     }
 
     .site-footer {
-      border-top: 1px solid #94a3b8;
+      border-top: 1px solid #94A3B8;
       color: #334155;
       margin-top: 16px;
       padding-top: 8px;
@@ -1015,40 +973,31 @@
 <body>
 
 <header class="hero">
-  <div class="hero-brand-row">
+  <div class="hero-badges">
     <span class="brand-badge">阿Ken老師KenMath製作</span>
-    <span class="hero-badge">國九上第三次段考・約 20～30 分鐘快速掃雷</span>
+    <span class="scope-badge">國九・第三次段考（三段）考前掃雷</span>
   </div>
   <h1>三角形的三心・三段考前掃雷 5 題急救包</h1>
-  <p class="hero-subtitle">阿Ken老師KenMath製作｜蘇格拉底式逐段引導互動講義</p>
-  <p class="hero-desc">先打開輔助線觀察幾何關係，再用考前快速自檢找出盲點；卡住時逐段點開 3 步驟提示自己想通，最後把考場提醒寫進反思區。</p>
-  <div class="hero-pills">
-    <span class="pill">零外部相依・離線可用</span>
-    <span class="pill">5 大高頻陷阱</span>
-    <span class="pill">筆記本機自動儲存</span>
-  </div>
-</header>
-
-<nav class="sticky-nav no-print" aria-label="掃雷進度與題目導覽">
-  <div class="sticky-inner">
+  <p class="hero-desc">先切換輔助線觀察幾何關係，再透過快速自檢找出盲點；卡住時逐段解鎖 3 步驟蘇格拉底式提示，最後寫下你的反思與考場提醒。</p>
+  <div class="hero-progress">
     <div class="progress-row">
-      <div class="progress-stats">
-        <span id="stat-quiz">已完成自檢 0 / 5 題</span>
-        <span id="stat-note">已填寫筆記 0 / 5 題</span>
-      </div>
-      <span id="stat-pct">0%</span>
+      <span id="stat-done">已完成 0 / 5 題</span>
+      <span id="stat-note">已填反思筆記 0 / 5 題</span>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <div class="tabs-scroll" id="tabs-bar"></div>
   </div>
+</header>
+
+<nav class="sticky-nav no-print" aria-label="題目與複盤導覽">
+  <div class="tabs-scroll" id="tabs-bar"></div>
 </nav>
 
 <main class="container">
   <div id="main-view" class="no-print"></div>
   <div id="print-view" class="print-only"></div>
-  <footer class="site-footer">阿Ken老師KenMath製作｜國九數學・第三次段考考前掃雷講義</footer>
+  <footer class="site-footer">阿Ken老師KenMath製作｜《三角形的三心・三段考前掃雷 5 題急救包》</footer>
 </main>
 
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
@@ -1057,138 +1006,126 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "triangle_centers_kenmath_v2";
   var AUTHOR = "阿Ken老師KenMath製作";
+  var STORAGE_KEY = "triangle_centers_kenmath_v3";
 
   var QUESTIONS = [
     {
       id: 1,
-      shortTitle: "外心位置與鈍角陷阱",
+      title: "外心位置與鈍角陷阱",
       core: "外心・鈍角三角形",
       diff: "基礎必拿",
-      warn: "鈍角盲套 2∠A",
-      answerShort: "外部；∠BOC ＝ 140°",
       text: "在 △ABC 中，點 O 為外心，已知 ∠B ＝ 32°、∠C ＝ 38°。請問：(1) 外心 O 位於 △ABC 的內部、邊上還是外部？(2) ∠BOC 為幾度？",
-      auxNote: "輔助線圖層：顯示外接圓、半徑 OA／OB／OC、劣弧 BC 140° 與優弧 BC 220°。",
+      caption: "外心 O 到三頂點等距，∠A ＝ 110° 為鈍角故 O 落於 BC 邊外側。",
+      quizPrompt: "請問 ∠BOC 是幾度？",
       options: [
-        { label: "A. 內部；∠BOC ＝ 220°", correct: false, msg: "先算出 ∠A，看看它是銳角還是鈍角喔！建議點開下方第 1 段引導。" },
-        { label: "B. 外部；∠BOC ＝ 140°", correct: true, msg: "✓ 正確！你避開了鈍角外心盲套 2∠A 的經典陷阱。" },
-        { label: "C. 外部；∠BOC ＝ 220°", correct: false, msg: "外心位置判斷對了，但 220° 是優弧 BC 的度數，記得再看看下方第 2、3 段引導。" },
-        { label: "D. 內部；∠BOC ＝ 140°", correct: false, msg: "∠BOC 的角度對了，但鈍角三角形的外心不會落在內部喔，點開第 1 段提示確認一下。" }
+        { label: "A. 220°", correct: false, msg: "220° 是「優弧 BC」的度數，不是三角形內／小於 180° 的夾角 ∠BOC，請用 360°－220°！" },
+        { label: "B. 140°", correct: true, msg: "答對了！∠A ＝ 110°（鈍角），優弧 BC ＝ 220°，因此 ∠BOC ＝ 360°－220° ＝ 140°，且 O 位於外部。" },
+        { label: "C. 110°", correct: false, msg: "這是 ∠A 的度數，不是圓心角 ∠BOC。" },
+        { label: "D. 70°", correct: false, msg: "這是 ∠B ＋ ∠C ＝ 70°，不是 ∠BOC；記得先求 ∠A ＝ 110° 再換算圓心角。" }
       ],
       hints: [
         "先算出 ∠A，它是銳角、直角還是鈍角？這樣的三角形，外心會落在哪裡？",
         "試著以 O 為圓心畫出外接圓，想一想：頂點 A 落在連接 B、C 的「劣弧」還是「優弧」上？",
         "既然圓周角 ∠A 對到的是優弧 BC，那優弧 BC 是幾度？剩下的劣弧 BC（也就是圓心角 ∠BOC）又該怎麼算？"
       ],
-      solution: "∠A ＝ 180° － 32° － 38° ＝ 110°（鈍角），故 O 落在 <strong>外部</strong>（BC 邊外側）。優弧 BC ＝ 2 × 110° ＝ 220°，因此 ∠BOC ＝ 劣弧 BC ＝ 360° － 220° ＝ <strong>140°</strong>。",
-      reminder: "易錯點：盲套銳角公式 2∠A 而誤寫 220°。"
+      solution: "∠A ＝ 180°－32°－38° ＝ 110°（鈍角），故外心 O 落在 <strong>外部</strong>（BC 邊外側）。圓周角 ∠A 對到優弧 BC，優弧 BC ＝ 2 × 110° ＝ 220°，因此 ∠BOC ＝ 劣弧 BC ＝ 360°－220° ＝ <strong>140°</strong>。",
+      reminder: "唯有當「∠A 本身」是鈍角時，∠BOC 才用 360°－2∠A；若鈍角在 ∠B 或 ∠C，∠BOC 依然是 2∠A！"
     },
     {
       id: 2,
-      shortTitle: "外心 vs 內心「等距」與面積反推",
+      title: "外心 vs 內心「等距」與面積反推",
       core: "外心・內心・面積",
       diff: "基礎偏中",
-      warn: "等距對象與高搞混",
-      answerShort: "R＝8.5、r＝3、△IAB＝25.5",
       text: "直角 △ABC 中，∠C ＝ 90°，兩股 AC ＝ 8 公分、BC ＝ 15 公分。若 O 為外心、I 為內心，求：(1) 外接圓半徑 R；(2) 內切圓半徑 r；(3) △IAB 的面積。",
-      auxNote: "輔助線圖層：顯示外接圓（O）、內切圓（I）、垂足與半徑 r＝3，並淡色填滿 △IAB。",
+      caption: "外心 O 在斜邊中點（OA＝OB＝OC＝R＝8.5），內心 I 到三邊等距（r＝3）。",
+      quizPrompt: "下列 (R, r, △IAB 面積) 哪一組正確？",
       options: [
-        { label: "A. R＝8.5、r＝3、△IAB＝25.5", correct: true, msg: "✓ 正確！外心斜邊中點與內心面積公式掌握得很清楚。" },
-        { label: "B. R＝8.5、r＝4、△IAB＝34", correct: false, msg: "R 算對了，但 r 需要再檢查一下：面積 ＝ ½ × 周長 × r，先點開第 2、3 段引導。" },
-        { label: "C. R＝7.5、r＝3、△IAB＝22.5", correct: false, msg: "r 算對了，但外心在「斜邊」中點，不是較長股 BC 的中點喔！" },
-        { label: "D. R＝8.5、r＝3、△IAB＝20", correct: false, msg: "R 和 r 都對！再確認一下 △IAB 的底邊是斜邊 AB（17）喔。" }
+        { label: "A. (8.5, 3, 25.5)", correct: true, msg: "完全正確！AB ＝ 17 → R ＝ 8.5；r ＝ ½(8＋15－17) ＝ 3；△IAB ＝ ½ × 17 × 3 ＝ 25.5。" },
+        { label: "B. (8.5, 3, 20)", correct: false, msg: "20 是把總面積 60 平均除以 3，誤把內心當成重心了！內心的三小三角形高相同但底不同。" },
+        { label: "C. (8.5, 6, 51)", correct: false, msg: "面積公式忘了乘 ½！½ × 周長 × r ＝ 60 → 20r ＝ 60 → r ＝ 3，不是 6。" },
+        { label: "D. (17, 3, 25.5)", correct: false, msg: "17 是外接圓「直徑」AB，半徑 R 要再除以 2 才是 8.5。" }
       ],
       hints: [
         "先想「誰到頂點等距、誰到三邊等距」——在直角三角形裡，外心 O 剛好卡在斜邊的什麼位置？先算出斜邊 AB 就能得到 R 嗎？",
         "把內心 I 與 A、B、C 三頂點連起來，大三角形會被切成三個小三角形；這三個小三角形的「高」都等於什麼？",
         "先算出整個 △ABC 的面積，再用「面積 ＝ ½ × 周長 × r」求出 r，最後回頭算 △IAB 的面積（並檢驗三個小三角形加起來是否回到原面積）。"
       ],
-      solution: "斜邊 AB ＝ √(8² ＋ 15²) ＝ 17 公分，故 <strong>R ＝ 17 ÷ 2 ＝ 8.5 公分</strong>。大面積 ＝ ½ × 8 × 15 ＝ 60、周長 ＝ 8 ＋ 15 ＋ 17 ＝ 40，得 ½ × 40 × r ＝ 60 → <strong>r ＝ 3 公分</strong>（速算：(8 ＋ 15 － 17) ÷ 2 ＝ 3）。△IAB 面積 ＝ ½ × 17 × 3 ＝ <strong>25.5 平方公分</strong>（驗算：12 ＋ 22.5 ＋ 25.5 ＝ 60）。",
-      reminder: "外心 O 到「三頂點」等距（R），內心 I 到「三邊」等距（r）。"
+      solution: "斜邊 AB ＝ √(8²＋15²) ＝ 17 公分，故 <strong>R ＝ 17 ÷ 2 ＝ 8.5 公分</strong>。△ABC 面積 ＝ ½ × 8 × 15 ＝ 60 平方公分、周長 ＝ 8＋15＋17 ＝ 40 公分，由 ½ × 40 × r ＝ 60 得 <strong>r ＝ 3 公分</strong>（也可用直角速算 (8＋15－17) ÷ 2 ＝ 3 驗算）。△IAB 面積 ＝ ½ × 17 × 3 ＝ <strong>25.5 平方公分</strong>（驗算：12 ＋ 22.5 ＋ 25.5 ＝ 60）。",
+      reminder: "外心 O 到「三頂點」等距（R），內心 I 到「三邊」等距（r），切勿把內心三小三角形誤以為等積。"
     },
     {
       id: 3,
-      shortTitle: "內心角度逆推",
+      title: "內心角度逆推",
       core: "內心・角度逆推",
       diff: "中等鑑別",
-      warn: "盲套 ∠AIC ＝ 90° ＋ ½∠A",
-      answerShort: "∠A＝42°、∠B＝68°、∠C＝70°",
       text: "在 △ABC 中，點 I 為內心。已知 ∠AIC ＝ 124°，且 ∠A ∶ ∠C ＝ 3 ∶ 5，求 ∠A、∠B、∠C 各為幾度？",
-      auxNote: "輔助線圖層：顯示淡虛線內切圓、角平分線 BI、等角弧線與 ∠B＝68° 對應。",
+      caption: "內心為三內角平分線交點；圖中標示角平分線與等角記號（○、✕），且 ∠AIC ＝ 90° ＋ ½∠B。",
+      quizPrompt: "請問 ∠B 是幾度？",
       options: [
-        { label: "A. ∠A＝68°、∠B＝42°、∠C＝70°", correct: false, msg: "很接近！但 ∠AIC 對到的不是 ∠A，而是沒出現在角名裡的頂點喔，點開引導確認。" },
-        { label: "B. ∠A＝42°、∠B＝68°、∠C＝70°", correct: true, msg: "✓ 正確！沒有被字母騙到，成功用逆推與比例找出三個角。" },
-        { label: "C. ∠A＝48°、∠B＝52°、∠C＝80°", correct: false, msg: "比例 3 ∶ 5 算對了，但 ∠A ＋ ∠C 應該要再檢查，先點開第 2 段引導。" },
-        { label: "D. ∠A＝45°、∠B＝60°、∠C＝75°", correct: false, msg: "這組加起來是 180°，但 ∠AIC 會變成 120° 而非 124°，再試試第 1 段提示。" }
+        { label: "A. 68°", correct: true, msg: "答對了！∠IAC ＋ ∠ICA ＝ 180°－124° ＝ 56°，故 ∠A ＋ ∠C ＝ 112°，∠B ＝ 180°－112° ＝ 68°（∠AIC ＝ 90° ＋ ½∠B）。" },
+        { label: "B. 42°", correct: false, msg: "42° 是依 3 ∶ 5 分配後的 ∠A，不是 ∠B。" },
+        { label: "C. 70°", correct: false, msg: "70° 是 ∠C，不是 ∠B。" },
+        { label: "D. 56°", correct: false, msg: "56° 是「半個 ∠A ＋ 半個 ∠C」的和，還要乘 2 得到 112°，再用 180° 減去才是 ∠B！" }
       ],
       hints: [
         "內心是哪三條線的交點？在 △IAC 裡面，∠IAC 和 ∠ICA 分別是原本哪兩個角的一半？",
         "用 △IAC 的內角和是 180°，算出 ∠IAC ＋ ∠ICA 之後，你就能直接知道 ∠A ＋ ∠C 是幾度了嗎？",
         "已知 ∠A ＋ ∠C 和比例 3 ∶ 5，先求出 ∠A 和 ∠C，剩下的 ∠B 就出來了——回頭檢查一下：∠AIC ＝ 124° 對應的是哪個角？"
       ],
-      solution: "∠IAC ＋ ∠ICA ＝ 180° － 124° ＝ 56°，故 ∠A ＋ ∠C ＝ 2 × 56° ＝ 112°，<strong>∠B ＝ 180° － 112° ＝ 68°</strong>。再依 ∠A ∶ ∠C ＝ 3 ∶ 5 得 <strong>∠A ＝ 112° × (3 ÷ 8) ＝ 42°</strong>、<strong>∠C ＝ 112° × (5 ÷ 8) ＝ 70°</strong>（驗算：90° ＋ ½ × 68° ＝ 124°）。",
-      reminder: "易錯點：盲套 ∠AIC ＝ 90° ＋ ½∠A 而誤算 ∠A ＝ 68°。"
+      solution: "在 △IAC 中，∠IAC ＋ ∠ICA ＝ 180°－124° ＝ 56°，故 ∠A ＋ ∠C ＝ 2 × 56° ＝ 112°，<strong>∠B ＝ 180°－112° ＝ 68°</strong>（也符合 ∠AIC ＝ 90° ＋ ½∠B ＝ 90° ＋ 34° ＝ 124°）。再將 112° 依 3 ∶ 5 分配：份數和 8，每份 14°，得 <strong>∠A ＝ 42°</strong>、<strong>∠C ＝ 70°</strong>。",
+      reminder: "盲套 ∠AIC ＝ 90° ＋ ½∠A 會誤把 68° 當成 ∠A！看清楚角名裡少了哪個頂點。"
     },
     {
       id: 4,
-      shortTitle: "重心面積六等分與中點延伸",
+      title: "重心面積六等分與中點延伸",
       core: "重心・2 ∶ 1 與面積切割",
       diff: "中偏難・精熟",
-      warn: "比例寫反或漏看共底",
-      answerShort: "BDGF＝24、AG＝12、△PBF＝6",
       text: "在 △ABC 中，G 為重心，三條中線 AD、BE、CF 交於 G（其中 D 在 BC 上、E 在 AC 上、F 在 AB 上）。已知 △ABC 面積為 72 平方公分，中線 AD ＝ 18 公分。若另外取 AG 的中點為 P，求：(1) 四邊形 BDGF 的面積；(2) 線段 AG 的長度；(3) △PBF 的面積。",
-      auxNote: "輔助線圖層：標示四邊形 BDGF、△PBF 色塊、虛線 PF、六塊等積 12 與 AP＝PG＝GD＝6。",
+      caption: "三條中線將 △ABC 分成六塊等積 12（總面積 72），且 AP ＝ PG ＝ GD ＝ 6。",
+      quizPrompt: "下列 (四邊形 BDGF 面積, AG, △PBF 面積) 哪一組正確？",
       options: [
-        { label: "A. BDGF＝24、AG＝12、△PBF＝6", correct: true, msg: "✓ 正確！重心六等分、2 ∶ 1 與中點高減半全都答對了。" },
-        { label: "B. BDGF＝24、AG＝12、△PBF＝12", correct: false, msg: "前兩項全對！再想想 P 是 AG 的中點，△PBF 的高會是 △GBF 的幾倍？" },
-        { label: "C. BDGF＝18、AG＝9、△PBF＝6", correct: false, msg: "重心把面積切成「6」等分、把中線分成「2 ∶ 1」而非 1 ∶ 1 喔，點開引導看看。" },
-        { label: "D. BDGF＝24、AG＝6、△PBF＝3", correct: false, msg: "BDGF 算對了！但 AG 是頂點到重心（較長那段），佔中線的 2 ÷ 3 喔。" }
+        { label: "A. (24, 12, 6)", correct: true, msg: "太穩了！72 ÷ 6 ＝ 12，BDGF 占 2 塊 ＝ 24；AG ＝ 18 × ⅔ ＝ 12；P 為 AG 中點故 △PBF ＝ ½△GBF ＝ 6。" },
+        { label: "B. (24, 6, 6)", correct: false, msg: "AG ∶ GD ＝ 2 ∶ 1，靠頂點 A 的那段比較長，所以 AG ＝ 12、GD ＝ 6。" },
+        { label: "C. (24, 12, 12)", correct: false, msg: "△GBF 才是 12；△PBF 與 △GBF 共底 BF，但 P 是 AG 中點，高只有一半，所以面積是 6。" },
+        { label: "D. (12, 12, 6)", correct: false, msg: "四邊形 BDGF 由 △BFG 與 △BDG 兩塊等積小三角形組成，面積是 12 × 2 ＝ 24。" }
       ],
       hints: [
         "三條中線會把 △ABC 切成幾塊面積相等的小三角形？四邊形 BDGF 由其中幾塊組成？",
         "重心把每條中線分成「頂點到 G ∶ G 到對邊中點」幾比幾？哪一段比較長？",
         "觀察 △PBF 和 △GBF：它們共用同一條底邊 BF（在線段 AB 上），P 點是 AG 的中點，且 A 點也在線段 AB 上——想一想，P 到線段 AB 的垂直距離，會是 G 到線段 AB 距離的幾分之幾？"
       ],
-      solution: "每塊小三角形 ＝ 72 ÷ 6 ＝ 12 平方公分，四邊形 BDGF 由 △BDG 與 △BFG 組成 ＝ 12 × 2 ＝ <strong>24 平方公分</strong>。AG ∶ GD ＝ 2 ∶ 1，故 AG ＝ 18 × (2 ÷ 3) ＝ <strong>12 公分</strong>（AP ＝ PG ＝ GD ＝ 6 公分）。△PBF 與 △GBF 共用底邊 BF，P 為 AG 中點且 A 在直線 AB 上，故高為一半，△PBF ＝ ½ × 12 ＝ <strong>6 平方公分</strong>。",
-      reminder: "牢記「頂點到 G ∶ G 到中點 ＝ 2 ∶ 1」，遇到中點延伸先找共底三角形。"
+      solution: "每塊小三角形面積 ＝ 72 ÷ 6 ＝ 12 平方公分，故四邊形 BDGF ＝ 12 × 2 ＝ <strong>24 平方公分</strong>。重心性質 AG ∶ GD ＝ 2 ∶ 1，故 AG ＝ 18 × (2 ÷ 3) ＝ <strong>12 公分</strong>（AP ＝ PG ＝ GD ＝ 6 公分）。因 P 為 AG 中點，P 到底邊 BF 的高為 G 到 BF 距離的一半，故 △PBF ＝ ½ × △GBF ＝ ½ × 12 ＝ <strong>6 平方公分</strong>。",
+      reminder: "牢記「頂點到 G ∶ G 到中點 ＝ 2 ∶ 1」，遇到中點延伸先找共底三角形比較高。"
     },
     {
       id: 5,
-      shortTitle: "三心聯動：直角三角形中 OG 的距離",
-      core: "外心・重心聯動（直角）",
+      title: "外心・重心聯動：直角三角形中 OG 的距離",
+      core: "外心・重心聯動",
       diff: "進階殺手題",
-      warn: "沒換直角頂點／誤乘 2 ÷ 3",
-      answerShort: "OG ＝ 5",
       text: "直角 △ABC 中，∠B ＝ 90°，AB ＝ 18 公分、BC ＝ 24 公分。若 O 為外心、G 為重心，求線段 OG 的長度。",
-      auxNote: "輔助線圖層：顯示外接圓、中線 BO、加粗線段 OG，並標註 OA＝OB＝OC＝15 與 BG ∶ GO ＝ 2 ∶ 1。",
+      caption: "∠B ＝ 90° 時外心 O 在斜邊 AC 中點，BO 同時為半徑與中線，故 G 必在 BO 上。",
+      quizPrompt: "請問線段 OG 的長度是多少公分？",
       options: [
-        { label: "A. OG ＝ 10", correct: false, msg: "方向完全對了！但 10 是較長那段「BG」，題目問的是靠中點 O 的「OG」喔。" },
-        { label: "B. OG ＝ 7.5", correct: false, msg: "15 是整條中線 BO，重心 G 不是把 BO 平分，而是分成 2 ∶ 1 喔。" },
-        { label: "C. OG ＝ 5", correct: true, msg: "✓ 正確！你看穿了 BO 既是半徑也是中線，並抓對比例 1 ÷ 3。" },
-        { label: "D. OG ＝ 6", correct: false, msg: "先用畢氏定理算斜邊 AC，再找斜邊中點 O，點開第 1、2 段引導一步步確認。" }
+        { label: "A. 5", correct: true, msg: "精準命中！AC ＝ 30 → BO ＝ R ＝ 15；BO 就是中線，G 在 BO 上且 BG ∶ GO ＝ 2 ∶ 1，所以 OG ＝ 15 × ⅓ ＝ 5。" },
+        { label: "B. 10", correct: false, msg: "10 是「BG」（頂點 B 到重心 G），題目問的是靠邊中點 O 那一段「OG」喔！" },
+        { label: "C. 15", correct: false, msg: "15 是整個外接圓半徑 BO ＝ R，OG 只占其中的 ⅓。" },
+        { label: "D. 7.5", correct: false, msg: "重心不是中線的 ½ 中點，而是把中線分成 2 ∶ 1，所以要除以 3，不是除以 2。" }
       ],
       hints: [
         "∠B ＝ 90°，外心 O 落在斜邊 AC 的哪個特殊位置？如果連起 BO，這條線段在 △ABC 裡同時扮演了什麼角色？",
         "既然 BO 本身就是一條中線，那重心 G 一定會站在線段 BO 上嗎？而且它會把 BO 分成幾比幾（哪一段靠 B、哪一段靠 O）？",
         "先用畢氏定理求出斜邊 AC，得到 BO 的長度，再算 OG——最後記得檢查這題跟第 2 題哪裡不一樣（直角頂點換人了）。"
       ],
-      solution: "斜邊 AC ＝ √(18² ＋ 24²) ＝ 30 公分。因 ∠B ＝ 90°，外心 O 為 AC 中點，故 BO ＝ R ＝ 30 ÷ 2 ＝ 15 公分，且 BO 即為 AC 邊上的中線。重心 G 必在 BO 上且 BG ∶ GO ＝ 2 ∶ 1，故 <strong>OG ＝ 15 × (1 ÷ 3) ＝ 5 公分</strong>。",
-      reminder: "易錯點：沒發現 O、G 共線於 BO，或誤乘 2 ÷ 3 得到 10。"
+      solution: "斜邊 AC ＝ √(18²＋24²) ＝ 30 公分。因 ∠B ＝ 90°，外心 O 落在斜邊 AC 中點，故 BO ＝ R ＝ 30 ÷ 2 ＝ 15 公分，且 BO 同時就是 AC 邊上的中線。因此重心 G 必在線段 BO 上，並滿足 BG ∶ GO ＝ 2 ∶ 1，故 <strong>OG ＝ 15 × (1 ÷ 3) ＝ 5 公分</strong>。",
+      reminder: "外心・重心聯動時，先確認直角頂點是哪一個；O 與 G 共線於斜邊中線，且 OG ＝ 斜邊 ÷ 6。"
     }
   ];
 
   function createEmptyState() {
     var q = {};
     for (var i = 1; i <= 5; i++) {
-      q[i] = {
-        auxOpen: false,
-        selectedOpt: null,
-        hintsOpen: 0,
-        solOpen: false,
-        noteA: "",
-        noteB: ""
-      };
+      q[i] = { auxOpen: false, selectedOpt: null, hintsOpen: 0, solOpen: false, noteA: "", noteB: "" };
     }
     return { tab: 1, q: q };
   }
@@ -1204,9 +1141,7 @@
       }
       if (parsed && parsed.q) {
         for (var i = 1; i <= 5; i++) {
-          if (parsed.q[i]) {
-            base.q[i] = Object.assign(base.q[i], parsed.q[i]);
-          }
+          if (parsed.q[i]) base.q[i] = Object.assign(base.q[i], parsed.q[i]);
         }
       }
       return base;
@@ -1222,7 +1157,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      // ignore storage restrictions inside strict sandbox iframes
+      // 受限環境中略過寫入失敗
     }
   }
 
@@ -1245,7 +1180,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  function countQuizDone() {
+  function countDone() {
     var n = 0;
     for (var i = 1; i <= 5; i++) {
       if (state.q[i].selectedOpt !== null) n++;
@@ -1253,7 +1188,7 @@
     return n;
   }
 
-  function countNoteDone() {
+  function countNotes() {
     var n = 0;
     for (var i = 1; i <= 5; i++) {
       if (state.q[i].noteA.trim() || state.q[i].noteB.trim()) n++;
@@ -1261,177 +1196,194 @@
     return n;
   }
 
-  /* 精確座標 SVG 幾何圖 */
-  function getSVG(qId) {
-    if (qId === 1) {
-      return '<svg viewBox="0 0 320 210" role="img" aria-label="第 1 題鈍角三角形與外心 O">' +
+  /* 精確座標內嵌 SVG（統一 viewBox="0 0 360 320"） */
+  function getSVG(id) {
+    if (id === 1) {
+      return '<svg viewBox="0 0 360 320" role="img" aria-label="第 1 題鈍角三角形與外心 O">' +
         '<g class="aux-layer">' +
-          '<circle cx="160" cy="100" r="72" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>' +
-          '<path d="M 92.3 124.6 A 72 72 0 1 0 227.7 124.6" fill="none" stroke="#a84a2f" stroke-width="2.4" stroke-dasharray="6,4"/>' +
-          '<line x1="160" y1="100" x2="167.5" y2="171.6" stroke="#2c4a6e" stroke-width="1.5" stroke-dasharray="4,3"/>' +
-          '<line x1="160" y1="100" x2="92.3" y2="124.6" stroke="#2c4a6e" stroke-width="1.9"/>' +
-          '<line x1="160" y1="100" x2="227.7" y2="124.6" stroke="#2c4a6e" stroke-width="1.9"/>' +
-          '<path d="M 137.4 108.2 A 24 24 0 0 0 182.6 108.2" fill="#2c4a6e" fill-opacity="0.16" stroke="#2c4a6e" stroke-width="1.6"/>' +
-          '<circle cx="160" cy="100" r="4.2" fill="#a84a2f" stroke="#ffffff" stroke-width="1.3"/>' +
-          '<text x="160" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#a84a2f">O</text>' +
-          '<text x="160" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#2c4a6e">劣弧 BC 140°</text>' +
-          '<text x="160" y="19" text-anchor="middle" font-size="11.5" font-weight="800" fill="#a84a2f">優弧 BC 220°</text>' +
+          '<circle cx="180" cy="175" r="115" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6,4"/>' +
+          '<path d="M 71.9 135.7 A 115 115 0 1 0 288.1 135.7" fill="none" stroke="#B45309" stroke-width="2.6" stroke-dasharray="7,4"/>' +
+          '<path d="M 71.9 135.7 A 115 115 0 0 1 288.1 135.7" fill="none" stroke="#1B5E63" stroke-width="2.2"/>' +
+          '<line x1="180" y1="175" x2="192.0" y2="60.6" stroke="#52606D" stroke-width="1.4" stroke-dasharray="4,3"/>' +
+          '<line x1="180" y1="175" x2="71.9" y2="135.7" stroke="#1B5E63" stroke-width="2"/>' +
+          '<line x1="180" y1="175" x2="288.1" y2="135.7" stroke="#1B5E63" stroke-width="2"/>' +
+          '<path d="M 149.9 164.1 A 32 32 0 0 1 210.1 164.1" fill="#1B5E63" fill-opacity="0.16" stroke="#1B5E63" stroke-width="1.8"/>' +
+          '<text x="180" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">∠BOC ＝ 140°</text>' +
+          '<text x="180" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">優弧 BC ＝ 220°</text>' +
+          '<text x="180" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">劣弧 BAC ＝ 140°</text>' +
         '</g>' +
-        '<polygon points="167.5,171.6 92.3,124.6 227.7,124.6" fill="#2c4a6e" fill-opacity="0.06" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round"/>' +
-        '<circle cx="167.5" cy="171.6" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="92.3" cy="124.6" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="227.7" cy="124.6" r="3.2" fill="#1e293b"/>' +
-        '<text x="167.5" y="191" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">A</text>' +
-        '<text x="77" y="129" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">B</text>' +
-        '<text x="242" y="129" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">C</text>' +
-        '<text x="121" y="138" font-size="10.5" font-weight="700" fill="#334155">32°</text>' +
-        '<text x="184" y="138" font-size="10.5" font-weight="700" fill="#334155">38°</text>' +
+        '<polygon points="192.0,60.6 71.9,135.7 288.1,135.7" fill="#1B5E63" fill-opacity="0.06" stroke="#1F2933" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="192.0" cy="60.6" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="71.9" cy="135.7" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="288.1" cy="135.7" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="180" cy="175" r="4.6" fill="#B45309" stroke="#FFFFFF" stroke-width="1.4"/>' +
+        '<text x="206" y="64" font-size="14" font-weight="800" fill="#1F2933">A</text>' +
+        '<text x="187" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#52606D">110°</text>' +
+        '<text x="54" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">B</text>' +
+        '<text x="306" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">C</text>' +
+        '<text x="115" y="128" font-size="11.5" font-weight="700" fill="#1F2933">32°</text>' +
+        '<text x="228" y="128" font-size="11.5" font-weight="700" fill="#1F2933">38°</text>' +
+        '<text x="180" y="196" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">O（外心）</text>' +
       '</svg>';
     }
 
-    if (qId === 2) {
-      return '<svg viewBox="0 0 320 238" role="img" aria-label="第 2 題直角三角形外心 O 與內心 I">' +
+    if (id === 2) {
+      return '<svg viewBox="0 0 360 320" role="img" aria-label="第 2 題直角三角形外心 O 與內心 I">' +
         '<g class="aux-layer">' +
-          '<circle cx="160" cy="140" r="85" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>' +
-          '<line x1="160" y1="140" x2="85" y2="180" stroke="#2c4a6e" stroke-width="1.6" stroke-dasharray="4,3"/>' +
-          '<polygon points="115,150 85,100 235,180" fill="#a84a2f" fill-opacity="0.16" stroke="none"/>' +
-          '<circle cx="115" cy="150" r="30" fill="#a84a2f" fill-opacity="0.06" stroke="#a84a2f" stroke-width="1.7"/>' +
-          '<line x1="115" y1="150" x2="85" y2="100" stroke="#a84a2f" stroke-width="1.4"/>' +
-          '<line x1="115" y1="150" x2="235" y2="180" stroke="#a84a2f" stroke-width="1.4"/>' +
-          '<line x1="115" y1="150" x2="85" y2="180" stroke="#a84a2f" stroke-width="1.4"/>' +
-          '<line x1="115" y1="150" x2="85" y2="150" stroke="#a84a2f" stroke-width="1.5" stroke-dasharray="3,2"/>' +
-          '<line x1="115" y1="150" x2="115" y2="180" stroke="#a84a2f" stroke-width="1.5" stroke-dasharray="3,2"/>' +
-          '<line x1="115" y1="150" x2="129.1" y2="123.5" stroke="#a84a2f" stroke-width="1.6" stroke-dasharray="3,2"/>' +
-          '<polyline points="92,150 92,157 85,157" fill="none" stroke="#a84a2f" stroke-width="1.2"/>' +
-          '<polyline points="115,173 122,173 122,180" fill="none" stroke="#a84a2f" stroke-width="1.2"/>' +
-          '<circle cx="160" cy="140" r="4.1" fill="#2c4a6e" stroke="#ffffff" stroke-width="1.3"/>' +
-          '<circle cx="115" cy="150" r="4.1" fill="#a84a2f" stroke="#ffffff" stroke-width="1.3"/>' +
-          '<text x="172" y="136" font-size="12" font-weight="800" fill="#2c4a6e">O</text>' +
-          '<text x="104" y="143" font-size="12" font-weight="800" fill="#a84a2f">I</text>' +
-          '<text x="131" y="141" font-size="10.5" font-weight="800" fill="#a84a2f">r＝3</text>' +
-          '<text x="122" y="168" font-size="10.5" font-weight="700" fill="#2c4a6e">R＝8.5</text>' +
+          '<circle cx="175" cy="156" r="136" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>' +
+          '<polygon points="103,172 55,92 295,220" fill="#B45309" fill-opacity="0.16" stroke="none"/>' +
+          '<circle cx="103" cy="172" r="48" fill="#B45309" fill-opacity="0.06" stroke="#B45309" stroke-width="1.8"/>' +
+          '<line x1="175" y1="156" x2="55" y2="220" stroke="#1B5E63" stroke-width="1.7" stroke-dasharray="4,3"/>' +
+          '<line x1="103" y1="172" x2="55" y2="92" stroke="#B45309" stroke-width="1.5"/>' +
+          '<line x1="103" y1="172" x2="295" y2="220" stroke="#B45309" stroke-width="1.5"/>' +
+          '<line x1="103" y1="172" x2="55" y2="220" stroke="#B45309" stroke-width="1.5"/>' +
+          '<line x1="103" y1="172" x2="55" y2="172" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2"/>' +
+          '<line x1="103" y1="172" x2="103" y2="220" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2"/>' +
+          '<line x1="103" y1="172" x2="125.6" y2="129.6" stroke="#B45309" stroke-width="1.8" stroke-dasharray="3,2"/>' +
+          '<polyline points="63,172 63,180 55,180" fill="none" stroke="#B45309" stroke-width="1.3"/>' +
+          '<polyline points="103,212 111,212 111,220" fill="none" stroke="#B45309" stroke-width="1.3"/>' +
+          '<text x="128" y="156" font-size="11.5" font-weight="800" fill="#B45309">r ＝ 3</text>' +
+          '<text x="188" y="138" font-size="11.5" font-weight="800" fill="#1B5E63">AB ＝ 17</text>' +
+          '<text x="122" y="198" font-size="11.5" font-weight="800" fill="#1B5E63">R ＝ 8.5</text>' +
         '</g>' +
-        '<polygon points="85,180 85,100 235,180" fill="#2c4a6e" fill-opacity="0.05" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round"/>' +
-        '<polyline points="96,180 96,169 85,169" fill="none" stroke="#1e293b" stroke-width="1.6"/>' +
-        '<circle cx="85" cy="180" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="85" cy="100" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="235" cy="180" r="3.2" fill="#1e293b"/>' +
-        '<text x="72" y="102" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">A</text>' +
-        '<text x="249" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">B</text>' +
-        '<text x="72" y="186" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">C</text>' +
-        '<text x="68" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">8</text>' +
-        '<text x="160" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">15</text>' +
-        '<text x="172" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c4a6e">AB＝17</text>' +
+        '<polygon points="55,92 55,220 295,220" fill="#1B5E63" fill-opacity="0.05" stroke="#1F2933" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<polyline points="68,220 68,207 55,207" fill="none" stroke="#1F2933" stroke-width="1.6"/>' +
+        '<circle cx="55" cy="92" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="55" cy="220" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="295" cy="220" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="175" cy="156" r="4.4" fill="#1B5E63" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<circle cx="103" cy="172" r="4.4" fill="#B45309" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<text x="41" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">A</text>' +
+        '<text x="41" y="226" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">C</text>' +
+        '<text x="311" y="226" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">B</text>' +
+        '<text x="37" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2933">8</text>' +
+        '<text x="175" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2933">15</text>' +
+        '<text x="178" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#1B5E63">O</text>' +
+        '<text x="90" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">I</text>' +
       '</svg>';
     }
 
-    if (qId === 3) {
-      return '<svg viewBox="0 0 320 215" role="img" aria-label="第 3 題內心角度逆推">' +
+    if (id === 3) {
+      return '<svg viewBox="0 0 360 320" role="img" aria-label="第 3 題內心角度逆推與 ∠B ＝ 68°">' +
+        /* 圖上方重點公式膠囊 */
+        '<rect x="16" y="14" width="166" height="28" rx="14" fill="#E6F1F1" stroke="#1B5E63" stroke-width="1.5"/>' +
+        '<text class="no-halo" x="99" y="33" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1B5E63">∠AIC ＝ 90° ＋ ½∠B</text>' +
         '<g class="aux-layer">' +
-          '<circle cx="189.2" cy="130.4" r="49.6" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,4"/>' +
-          '<line x1="189.2" y1="130.4" x2="210.6" y2="44.4" stroke="#a84a2f" stroke-width="1.7" stroke-dasharray="4,3"/>' +
-          '<text x="95" y="175" font-size="10.5" font-weight="800" fill="#a84a2f">○</text>' +
-          '<text x="89" y="162" font-size="10.5" font-weight="800" fill="#a84a2f">○</text>' +
-          '<text x="234" y="175" font-size="10.5" font-weight="800" fill="#a84a2f">✕</text>' +
-          '<text x="238" y="161" font-size="10.5" font-weight="800" fill="#a84a2f">✕</text>' +
-          '<text x="210.6" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#a84a2f">∠B ＝ 68°（124° 對應角）</text>' +
+          '<circle cx="210.0" cy="165.5" r="59.5" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>' +
+          '<line x1="210.0" y1="165.5" x2="235.8" y2="62.2" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>' +
+          '<text x="206" y="106" font-size="10.5" font-weight="800" fill="#B45309">34°</text>' +
+          '<text x="234" y="109" font-size="10.5" font-weight="800" fill="#B45309">34°</text>' +
         '</g>' +
-        '<polygon points="60,180 260,180 210.6,44.4" fill="#2c4a6e" fill-opacity="0.05" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round"/>' +
-        '<line x1="189.2" y1="130.4" x2="60" y2="180" stroke="#2c4a6e" stroke-width="1.9"/>' +
-        '<line x1="189.2" y1="130.4" x2="260" y2="180" stroke="#2c4a6e" stroke-width="1.9"/>' +
-        '<circle cx="60" cy="180" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="260" cy="180" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="210.6" cy="44.4" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="189.2" cy="130.4" r="4.2" fill="#2c4a6e" stroke="#ffffff" stroke-width="1.3"/>' +
-        '<text x="46" y="186" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">A</text>' +
-        '<text x="274" y="186" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">C</text>' +
-        '<text x="226" y="45" font-size="13.5" font-weight="800" fill="#1e293b">B</text>' +
-        '<text x="175" y="123" font-size="12.5" font-weight="800" fill="#2c4a6e">I</text>' +
-        '<text x="186" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2c4a6e">∠AIC ＝ 124°</text>' +
+        '<polygon points="55,225 295,225 235.8,62.2" fill="#1B5E63" fill-opacity="0.05" stroke="#1F2933" stroke-width="2.2" stroke-linejoin="round"/>' +
+        /* 頂點 B 角弧與 ∠B ＝ 68° 清楚標示 */
+        '<path d="M 218.6 77.7 A 24 24 0 0 0 244.0 84.8" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-width="1.6"/>' +
+        '<text x="256" y="64" font-size="12.5" font-weight="800" fill="#B45309">68°</text>' +
+        '<line x1="210.0" y1="165.5" x2="55" y2="225" stroke="#1B5E63" stroke-width="2"/>' +
+        '<line x1="210.0" y1="165.5" x2="295" y2="225" stroke="#1B5E63" stroke-width="2"/>' +
+        /* ∠A 兩半角 ○ 記號 */
+        '<text x="96" y="218" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">○</text>' +
+        '<text x="89" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">○</text>' +
+        /* ∠C 兩半角 ✕ 記號 */
+        '<text x="262" y="217" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">✕</text>' +
+        '<text x="272" y="199" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">✕</text>' +
+        '<circle cx="55" cy="225" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="295" cy="225" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="235.8" cy="62.2" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="210.0" cy="165.5" r="4.6" fill="#1B5E63" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<text x="41" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">A</text>' +
+        '<text x="309" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">C</text>' +
+        '<text x="235.8" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">B</text>' +
+        '<text x="196" y="159" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1B5E63">I</text>' +
+        '<text x="196" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1B5E63">124°</text>' +
+        '<text x="175" y="264" text-anchor="middle" font-size="12.5" font-weight="800" fill="#52606D">∠A ∶ ∠C ＝ 3 ∶ 5</text>' +
       '</svg>';
     }
 
-    if (qId === 4) {
-      return '<svg viewBox="0 0 320 212" role="img" aria-label="第 4 題重心面積六等分與中點 P">' +
+    if (id === 4) {
+      return '<svg viewBox="0 0 360 320" role="img" aria-label="第 4 題重心面積六等分與中點 P">' +
         '<g class="aux-layer">' +
-          '<polygon points="46,182 160,182 150,132 88,107" fill="#2c4a6e" fill-opacity="0.18" stroke="none"/>' +
-          '<polygon points="140,82 46,182 88,107" fill="#a84a2f" fill-opacity="0.26" stroke="#a84a2f" stroke-width="1.5"/>' +
-          '<line x1="140" y1="82" x2="88" y2="107" stroke="#a84a2f" stroke-width="1.6" stroke-dasharray="4,3"/>' +
-          '<text x="122" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c4a6e">12</text>' +
-          '<text x="104" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c4a6e">12</text>' +
-          '<text x="195" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5a6577">12</text>' +
-          '<text x="218" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5a6577">12</text>' +
-          '<text x="166" y="64" font-size="10.5" font-weight="800" fill="#a84a2f">AP＝6</text>' +
-          '<text x="166" y="110" font-size="10.5" font-weight="800" fill="#a84a2f">PG＝6</text>' +
-          '<text x="166" y="158" font-size="10.5" font-weight="800" fill="#a84a2f">GD＝6</text>' +
+          '<polygon points="45,232 175,232 161.7,168.7 90,137" fill="#1B5E63" fill-opacity="0.16" stroke="none"/>' +
+          '<polygon points="148.3,105.3 45,232 90,137" fill="#B45309" fill-opacity="0.22" stroke="#B45309" stroke-width="1.6"/>' +
+          '<line x1="148.3" y1="105.3" x2="90" y2="137" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+          '<line x1="148.3" y1="105.3" x2="45" y2="232" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4,3"/>' +
+          '<text x="172" y="76" font-size="11" font-weight="800" fill="#B45309">AP＝6</text>' +
+          '<text x="174" y="140" font-size="11" font-weight="800" fill="#B45309">PG＝6</text>' +
+          '<text x="183" y="206" font-size="11" font-weight="800" fill="#B45309">GD＝6</text>' +
+          '<text x="175" y="274" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">四邊形 BDGF ＝ 24　｜　△PBF ＝ 6</text>' +
         '</g>' +
-        '<polygon points="130,32 46,182 274,182" fill="none" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round"/>' +
-        '<line x1="130" y1="32" x2="160" y2="182" stroke="#475569" stroke-width="1.5"/>' +
-        '<line x1="46" y1="182" x2="202" y2="107" stroke="#475569" stroke-width="1.5"/>' +
-        '<line x1="274" y1="182" x2="88" y2="107" stroke="#475569" stroke-width="1.5"/>' +
-        '<circle cx="130" cy="32" r="3" fill="#1e293b"/>' +
-        '<circle cx="46" cy="182" r="3" fill="#1e293b"/>' +
-        '<circle cx="274" cy="182" r="3" fill="#1e293b"/>' +
-        '<circle cx="160" cy="182" r="2.8" fill="#334155"/>' +
-        '<circle cx="202" cy="107" r="2.8" fill="#334155"/>' +
-        '<circle cx="88" cy="107" r="2.8" fill="#334155"/>' +
-        '<circle cx="150" cy="132" r="4" fill="#2c4a6e" stroke="#ffffff" stroke-width="1.2"/>' +
-        '<circle cx="140" cy="82" r="4" fill="#a84a2f" stroke="#ffffff" stroke-width="1.2"/>' +
-        '<text x="130" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">A</text>' +
-        '<text x="33" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">B</text>' +
-        '<text x="288" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">C</text>' +
-        '<text x="160" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">D</text>' +
-        '<text x="215" y="106" font-size="12" font-weight="700" fill="#334155">E</text>' +
-        '<text x="74" y="104" font-size="12" font-weight="700" fill="#334155">F</text>' +
-        '<text x="148" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#2c4a6e">G</text>' +
-        '<text x="125" y="83" text-anchor="middle" font-size="12" font-weight="800" fill="#a84a2f">P</text>' +
+        '<polygon points="135,42 45,232 305,232" fill="none" stroke="#1F2933" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<line x1="135" y1="42" x2="175" y2="232" stroke="#52606D" stroke-width="1.6"/>' +
+        '<line x1="45" y1="232" x2="220" y2="137" stroke="#52606D" stroke-width="1.6"/>' +
+        '<line x1="305" y1="232" x2="90" y2="137" stroke="#52606D" stroke-width="1.6"/>' +
+        /* 6 塊小三角形全部清楚標註 12（含靠頂點 A 的 △AFG 與 △AEG） */
+        '<text x="138" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<text x="180" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<text x="98.9" y="179.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<text x="127.2" y="210.9" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<text x="213.9" y="210.9" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<text x="228.9" y="179.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2933">12</text>' +
+        '<circle cx="135" cy="42" r="3.4" fill="#1F2933"/>' +
+        '<circle cx="45" cy="232" r="3.4" fill="#1F2933"/>' +
+        '<circle cx="305" cy="232" r="3.4" fill="#1F2933"/>' +
+        '<circle cx="175" cy="232" r="3.1" fill="#52606D"/>' +
+        '<circle cx="220" cy="137" r="3.1" fill="#52606D"/>' +
+        '<circle cx="90" cy="137" r="3.1" fill="#52606D"/>' +
+        '<circle cx="161.7" cy="168.7" r="4.4" fill="#1B5E63" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<circle cx="148.3" cy="105.3" r="4.4" fill="#B45309" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<text x="135" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">A</text>' +
+        '<text x="31" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">B</text>' +
+        '<text x="319" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">C</text>' +
+        '<text x="175" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#52606D">D</text>' +
+        '<text x="234" y="137" font-size="13" font-weight="700" fill="#52606D">E</text>' +
+        '<text x="74" y="136" font-size="13" font-weight="700" fill="#52606D">F</text>' +
+        '<text x="163" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#1B5E63">G</text>' +
+        '<text x="131" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">P</text>' +
       '</svg>';
     }
 
-    if (qId === 5) {
-      return '<svg viewBox="0 0 320 232" role="img" aria-label="第 5 題直角三角形 O 與 G 距離">' +
+    if (id === 5) {
+      return '<svg viewBox="0 0 360 320" role="img" aria-label="第 5 題直角三角形外心 O 與重心 G 距離">' +
         '<g class="aux-layer">' +
-          '<circle cx="161.6" cy="116.8" r="102" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>' +
-          '<line x1="80" y1="178" x2="161.6" y2="116.8" stroke="#2c4a6e" stroke-width="2" stroke-dasharray="4,3"/>' +
-          '<line x1="161.6" y1="116.8" x2="134.4" y2="137.2" stroke="#a84a2f" stroke-width="4.4" stroke-linecap="round"/>' +
-          '<text x="180" y="100" font-size="10.5" font-weight="700" fill="#2c4a6e">OA＝OB＝OC＝15</text>' +
-          '<text x="106" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a84a2f">BG∶GO＝2∶1</text>' +
+          '<circle cx="180" cy="160" r="127.5" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>' +
+          '<line x1="78" y1="236.5" x2="146" y2="185.5" stroke="#1B5E63" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<line x1="146" y1="185.5" x2="180" y2="160" stroke="#B45309" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<text x="106" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1B5E63">BG＝10</text>' +
+          '<text x="155" y="162" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">OG＝5</text>' +
+          '<text x="196" y="138" font-size="11.5" font-weight="800" fill="#1B5E63">AC ＝ 30（R ＝ 15）</text>' +
         '</g>' +
-        '<polygon points="80,178 80,55.6 243.2,178" fill="#2c4a6e" fill-opacity="0.06" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round"/>' +
-        '<polyline points="92,178 92,166 80,166" fill="none" stroke="#1e293b" stroke-width="1.6"/>' +
-        '<circle cx="80" cy="178" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="80" cy="55.6" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="243.2" cy="178" r="3.2" fill="#1e293b"/>' +
-        '<circle cx="161.6" cy="116.8" r="4.2" fill="#2c4a6e" stroke="#ffffff" stroke-width="1.3"/>' +
-        '<circle cx="134.4" cy="137.2" r="4.2" fill="#a84a2f" stroke="#ffffff" stroke-width="1.3"/>' +
-        '<text x="64" y="54" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">A</text>' +
-        '<text x="64" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#a84a2f">B</text>' +
-        '<text x="259" y="184" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">C</text>' +
-        '<text x="60" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">18</text>' +
-        '<text x="162" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">24</text>' +
-        '<text x="172" y="112" font-size="12" font-weight="800" fill="#2c4a6e">O</text>' +
-        '<text x="136" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#a84a2f">G</text>' +
+        '<polygon points="78,83.5 78,236.5 282,236.5" fill="#1B5E63" fill-opacity="0.05" stroke="#1F2933" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<polyline points="92,236.5 92,222.5 78,222.5" fill="none" stroke="#1F2933" stroke-width="1.7"/>' +
+        '<circle cx="78" cy="83.5" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="78" cy="236.5" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="282" cy="236.5" r="3.6" fill="#1F2933"/>' +
+        '<circle cx="180" cy="160" r="4.6" fill="#1B5E63" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<circle cx="146" cy="185.5" r="4.6" fill="#B45309" stroke="#FFFFFF" stroke-width="1.3"/>' +
+        '<text x="62" y="85" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">A</text>' +
+        '<text x="62" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">B</text>' +
+        '<text x="298" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2933">C</text>' +
+        '<text x="58" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2933">18</text>' +
+        '<text x="180" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2933">24</text>' +
+        '<text x="193" y="159" font-size="13.5" font-weight="800" fill="#1B5E63">O</text>' +
+        '<text x="150" y="206" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B45309">G</text>' +
       '</svg>';
     }
     return "";
   }
 
-  function renderNav() {
-    var qDone = countQuizDone();
-    var nDone = countNoteDone();
-    document.getElementById("stat-quiz").textContent = "已完成自檢 " + qDone + " / 5 題";
-    document.getElementById("stat-note").textContent = "已填寫筆記 " + nDone + " / 5 題";
-    var pct = Math.round(((qDone + nDone) / 10) * 100);
-    document.getElementById("stat-pct").textContent = pct + "%";
-    document.getElementById("progress-fill").style.width = pct + "%";
+  function renderHeaderAndNav() {
+    var done = countDone();
+    var notes = countNotes();
+    document.getElementById("stat-done").textContent = "已完成 " + done + " / 5 題";
+    document.getElementById("stat-note").textContent = "已填反思筆記 " + notes + " / 5 題";
+    document.getElementById("progress-fill").style.width = Math.round(((done + notes) / 10) * 100) + "%";
 
     var html = "";
     for (var i = 1; i <= 5; i++) {
-      var done = state.q[i].selectedOpt !== null;
-      var cls = "tab-btn" + (state.tab === i ? " active" : "") + (done ? " done" : "");
-      html += '<button type="button" class="' + cls + '" data-tab="' + i + '">' + (done ? "✓ " : "") + "第 " + i + " 題</button>";
+      var isDone = state.q[i].selectedOpt !== null;
+      var cls = "tab-btn" + (state.tab === i ? " active" : "") + (isDone ? " done" : "");
+      html += '<button type="button" class="' + cls + '" data-tab="' + i + '">' + (isDone ? "✓ " : "") + "第 " + i + " 題</button>";
     }
-    html += '<button type="button" class="tab-btn' + (state.tab === "summary" ? " active" : "") + '" data-tab="summary">複盤總表</button>';
+    html += '<button type="button" class="tab-btn' + (state.tab === "summary" ? " active" : "") + '" data-tab="summary">複盤總表與速查卡</button>';
 
     var bar = document.getElementById("tabs-bar");
     bar.innerHTML = html;
@@ -1461,15 +1413,15 @@
     var feedbackHtml = "";
     if (st.selectedOpt !== null && q.options[st.selectedOpt]) {
       var chosen = q.options[st.selectedOpt];
-      feedbackHtml = '<div class="feedback-box ' + (chosen.correct ? "ok" : "warn") + '">' + chosen.msg + '</div>';
+      feedbackHtml = '<div class="feedback-box ' + (chosen.correct ? "ok" : "bad") + '">' + chosen.msg + '</div>';
     }
 
     var hintsHtml = "";
     for (var i = 0; i < 3; i++) {
       if (i < st.hintsOpen) {
-        hintsHtml += '<div class="hint-item"><small>第 ' + (i + 1) + ' 段引導</small>' + q.hints[i] + '</div>';
+        hintsHtml += '<div class="hint-item"><small>提示 ' + (i + 1) + '</small>' + q.hints[i] + '</div>';
       } else if (i === st.hintsOpen) {
-        hintsHtml += '<button type="button" class="hint-unlock-btn" data-unlock="' + (i + 1) + '">解鎖第 ' + (i + 1) + ' 段提示</button>';
+        hintsHtml += '<button type="button" class="hint-unlock-btn" data-unlock="' + (i + 1) + '">解鎖提示 ' + (i + 1) + '</button>';
       }
     }
 
@@ -1477,10 +1429,10 @@
       '<article class="card">' +
         '<div class="meta-row">' +
           '<span class="tag tag-q">第 ' + q.id + ' 題</span>' +
-          '<span class="tag tag-diff">' + q.core + '・' + q.diff + '</span>' +
-          '<span class="tag tag-warn">陷阱：' + q.warn + '</span>' +
+          '<span class="tag tag-core">' + q.core + '</span>' +
+          '<span class="tag tag-diff">' + q.diff + '</span>' +
         '</div>' +
-        '<h2 class="q-title">' + q.shortTitle + '</h2>' +
+        '<h2 class="q-title">' + q.title + '</h2>' +
         '<p class="q-text">' + q.text + '</p>' +
 
         '<div class="svg-card ' + (st.auxOpen ? "aux-visible" : "") + '" id="svg-card">' +
@@ -1488,11 +1440,12 @@
           '<button type="button" class="aux-toggle-btn ' + (st.auxOpen ? "on" : "") + '" id="btn-aux">' +
             (st.auxOpen ? "隱藏輔助線" : "顯示輔助線") +
           '</button>' +
-          '<p class="aux-note">' + q.auxNote + '</p>' +
+          '<p class="svg-caption">' + q.caption + '</p>' +
         '</div>' +
 
         '<section class="block">' +
           '<div class="block-head"><h3 class="block-title">考前快速自檢</h3></div>' +
+          '<p class="quiz-prompt">' + q.quizPrompt + '</p>' +
           '<div class="quiz-grid">' + optsHtml + '</div>' +
           feedbackHtml +
         '</section>' +
@@ -1524,16 +1477,16 @@
             '<span class="save-status" id="save-status">已自動儲存</span>' +
           '</div>' +
           '<div class="reflect-wrap">' +
-            '<label class="reflect-label" for="note-a">欄位 A：我一開始直覺想到的做法</label>' +
-            '<textarea id="note-a" class="reflect-input" placeholder="寫下第一眼直覺，方便對照盲點…">' + escapeHtml(st.noteA) + '</textarea>' +
-            '<label class="reflect-label" for="note-b">欄位 B：這題真正的陷阱／考場提醒</label>' +
-            '<textarea id="note-b" class="reflect-input" placeholder="提醒進考場前的自己…">' + escapeHtml(st.noteB) + '</textarea>' +
+            '<label class="reflect-label" for="note-a">我一開始直覺想到的做法</label>' +
+            '<textarea id="note-a" class="reflect-input" placeholder="寫下你的第一直覺，方便對照盲點…">' + escapeHtml(st.noteA) + '</textarea>' +
+            '<label class="reflect-label" for="note-b">這題真正的陷阱與考場提醒</label>' +
+            '<textarea id="note-b" class="reflect-input" placeholder="寫下提醒進考場前的自己…">' + escapeHtml(st.noteB) + '</textarea>' +
           '</div>' +
         '</section>' +
 
         '<div class="pager-row">' +
           '<button type="button" class="pager-btn" id="btn-prev" ' + (q.id === 1 ? "disabled" : "") + '>← 上一題</button>' +
-          '<button type="button" class="pager-btn next" id="btn-next">' + (q.id === 5 ? "前往複盤總表 →" : "下一題 →") + '</button>' +
+          '<button type="button" class="pager-btn next" id="btn-next">' + (q.id === 5 ? "前往複盤總表與速查卡 →" : "下一題 →") + '</button>' +
         '</div>' +
       '</article>';
 
@@ -1552,7 +1505,7 @@
       btn.addEventListener("click", function () {
         st.selectedOpt = parseInt(btn.getAttribute("data-opt"), 10);
         saveState();
-        renderNav();
+        renderHeaderAndNav();
         renderQuestion(qId);
       });
     });
@@ -1595,7 +1548,7 @@
       st.noteA = e.target.value;
       saveState();
       flashSaved();
-      renderNav();
+      renderHeaderAndNav();
       renderPrint();
     });
 
@@ -1603,7 +1556,7 @@
       st.noteB = e.target.value;
       saveState();
       flashSaved();
-      renderNav();
+      renderHeaderAndNav();
       renderPrint();
     });
 
@@ -1628,12 +1581,11 @@
     return '<table class="cheat-table">' +
       '<thead><tr><th>比較項目</th><th>外心（O）</th><th>內心（I）</th><th>重心（G）</th></tr></thead>' +
       '<tbody>' +
-        '<tr><td>定義／交點</td><td>三邊中垂線交點</td><td>三內角平分線交點</td><td>三中線交點</td></tr>' +
-        '<tr><td>等距／比例</td><td>到三頂點等距（R）</td><td>到三邊等距（r）</td><td>頂點到 G ∶ G 到中點 ＝ 2 ∶ 1</td></tr>' +
-        '<tr><td>位置</td><td>銳內／直斜邊中點／鈍外</td><td>必在內部</td><td>必在內部</td></tr>' +
-        '<tr><td>角度與直角速算</td><td>銳 ∠BOC＝2∠A；鈍 ∠BOC＝360°－2∠A；直角 R＝斜邊÷2</td><td>∠AIC＝90°＋½∠B；直角 r＝(兩股和－斜邊)÷2</td><td>直角 OG＝斜邊÷6</td></tr>' +
-        '<tr><td>常見面積關係</td><td>—</td><td>面積＝½×周長×r；子三角形面積比＝邊長比</td><td>三中線六等分面積（各佔 1/6）</td></tr>' +
-        '<tr><td>考場高頻陷阱</td><td>鈍角盲套 2∠A；誤把斜邊當半徑</td><td>盲套 ∠A 忽略角名；漏乘 ½</td><td>2 ∶ 1 寫反；忘記換直角頂點</td></tr>' +
+        '<tr><td>定義／作圖線</td><td>三邊中垂線交點</td><td>三內角平分線交點</td><td>三中線交點</td></tr>' +
+        '<tr><td>等距特性</td><td>到三頂點等距（外接圓半徑 R）</td><td>到三邊等距（內切圓半徑 r）</td><td>頂點到 G ∶ G 到對邊中點 ＝ 2 ∶ 1</td></tr>' +
+        '<tr><td>位置規律</td><td>銳角內部／直角斜邊中點／鈍角外部</td><td>必在三角形內部</td><td>必在三角形內部</td></tr>' +
+        '<tr><td>角度／比例／面積公式</td><td><strong>∠A 銳角：2∠A；∠A 直角：180°；∠A 鈍角：360°－2∠A</strong><br><small>（提醒：只有 ∠A 是鈍角才用 360°－2∠A；鈍角在 B 或 C 時仍是 2∠A）</small><br>直角 R ＝ 斜邊 ÷ 2</td><td>∠AIC ＝ 90° ＋ ½∠B<br>面積 ＝ ½ × 周長 × r<br>直角 r ＝ (兩股和－斜邊) ÷ 2</td><td>三中線將面積六等分（各 1/6）<br>直角 OG ＝ 斜邊 ÷ 6</td></tr>' +
+        '<tr><td>高頻陷阱</td><td>鈍角盲套 2∠A；誤把斜邊當半徑 R</td><td>盲套 ∠A 忽略角名；面積公式漏乘 ½</td><td>2 ∶ 1 寫反；忘記先確認直角頂點</td></tr>' +
       '</tbody>' +
     '</table>';
   }
@@ -1645,26 +1597,34 @@
       if (st.selectedOpt !== null) {
         badge = q.options[st.selectedOpt].correct
           ? '<span class="status-pill status-ok">✓ 正確</span>'
-          : '<span class="status-pill status-wrong">再檢討</span>';
+          : '<span class="status-pill status-bad">再檢討</span>';
       }
-      var na = st.noteA.trim() ? escapeHtml(st.noteA) : '<span class="empty-note">尚未填寫</span>';
-      var nb = st.noteB.trim() ? escapeHtml(st.noteB) : '<span class="empty-note">尚未填寫</span>';
       return '<tr class="summary-row-click" data-jump="' + q.id + '">' +
         '<td><strong>第 ' + q.id + ' 題</strong></td>' +
+        '<td>' + q.title + '</td>' +
         '<td>' + q.core + '</td>' +
         '<td>' + badge + '</td>' +
-        '<td>' + na + '</td>' +
-        '<td>' + nb + '</td>' +
+        '<td><button type="button" class="jump-btn" data-jump="' + q.id + '">跳回該題</button></td>' +
       '</tr>';
+    }).join("");
+
+    var notesHtml = QUESTIONS.map(function (q) {
+      var st = state.q[q.id];
+      var na = st.noteA.trim() ? escapeHtml(st.noteA) : '<span class="empty-note">尚未填寫</span>';
+      var nb = st.noteB.trim() ? escapeHtml(st.noteB) : '<span class="empty-note">尚未填寫</span>';
+      return '<div class="note-summary-item">' +
+        '<h4>第 ' + q.id + ' 題｜' + q.title + '</h4>' +
+        '<p><strong>我一開始直覺想到的做法：</strong>' + na + '</p>' +
+        '<p><strong>這題真正的陷阱與考場提醒：</strong>' + nb + '</p>' +
+      '</div>';
     }).join("");
 
     var html = '' +
       '<section class="card">' +
-        '<h2 class="q-title" style="margin-bottom:6px;">5 題掃雷狀態總覽表</h2>' +
-        '<p class="aux-note" style="text-align:left;margin:0 0 12px;">點擊任一列即可跳回該題重看圖形、提示或修改筆記。</p>' +
+        '<h2 class="q-title" style="margin-bottom:8px;">5 題作答與完成狀態總表</h2>' +
         '<div class="table-scroll">' +
           '<table class="summary-table">' +
-            '<thead><tr><th>題號</th><th>考點</th><th>自檢結果</th><th>一開始直覺做法</th><th>真正的陷阱／提醒</th></tr></thead>' +
+            '<thead><tr><th>題號</th><th>題目標題</th><th>核心觀念</th><th>自檢結果</th><th>操作</th></tr></thead>' +
             '<tbody>' + rowsHtml + '</tbody>' +
           '</table>' +
         '</div>' +
@@ -1673,11 +1633,16 @@
       '<section class="card">' +
         '<h2 class="q-title" style="margin-bottom:10px;">三心 3 分鐘速查卡</h2>' +
         '<div class="table-scroll">' + getCheatTableHTML() + '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2 class="q-title" style="margin-bottom:10px;">個人反思筆記彙整</h2>' +
+        notesHtml +
         '<div class="action-group no-print">' +
-          '<button type="button" class="btn-action primary" id="btn-copy">複製所有反思筆記</button>' +
-          '<button type="button" class="btn-action" id="btn-print">列印／另存 PDF</button>' +
+          '<button type="button" class="btn-action primary" id="btn-copy">複製全部反思筆記</button>' +
+          '<button type="button" class="btn-action" id="btn-print">列印／存成 PDF</button>' +
           '<div id="print-fallback-hint" class="print-fallback-hint no-print" hidden></div>' +
-          '<button type="button" class="btn-action danger" id="btn-reset-ask">重置所有紀錄</button>' +
+          '<button type="button" class="btn-action danger" id="btn-reset-ask">重置全部紀錄</button>' +
           '<div id="confirm-area"></div>' +
         '</div>' +
       '</section>';
@@ -1685,9 +1650,9 @@
     var view = document.getElementById("main-view");
     view.innerHTML = html;
 
-    view.querySelectorAll("[data-jump]").forEach(function (row) {
-      row.addEventListener("click", function () {
-        state.tab = parseInt(row.getAttribute("data-jump"), 10);
+    view.querySelectorAll("[data-jump]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        state.tab = parseInt(el.getAttribute("data-jump"), 10);
         saveState();
         renderAll();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1702,7 +1667,7 @@
     document.getElementById("btn-reset-ask").addEventListener("click", function () {
       var area = document.getElementById("confirm-area");
       area.innerHTML = '<div class="inline-confirm">' +
-        '確定清除所有進度與筆記？' +
+        '確定清除所有作答進度與反思筆記嗎？此動作無法復原。' +
         '<div class="confirm-btns">' +
           '<button type="button" class="btn-yes" id="btn-yes">確定清除</button>' +
           '<button type="button" class="btn-no" id="btn-no">取消</button>' +
@@ -1712,7 +1677,7 @@
         state = createEmptyState();
         saveState();
         renderAll();
-        showToast("已清除所有進度與筆記");
+        showToast("已重置所有紀錄");
       });
       document.getElementById("btn-no").addEventListener("click", function () {
         area.innerHTML = "";
@@ -1720,7 +1685,7 @@
     });
   }
 
-  /* 列印防呆：偵測 iframe 攔截 window.print() */
+  /* iframe / sandboxed 列印防呆偵測 */
   function handlePrintClick(hintEl) {
     renderPrint();
     var inIframe = false;
@@ -1729,6 +1694,7 @@
     } catch (e) {
       inIframe = true;
     }
+
     hintEl.hidden = true;
 
     if (!inIframe) {
@@ -1742,15 +1708,17 @@
       hintEl.hidden = true;
     };
     window.addEventListener("beforeprint", onBeforePrint, { once: true });
+
     try {
       window.print();
     } catch (e) {
-      // handled by timeout fallback
+      // 由 timeout fallback 顯示友善提示
     }
+
     setTimeout(function () {
       window.removeEventListener("beforeprint", onBeforePrint);
       if (!printStarted) {
-        hintEl.textContent = "目前預覽環境（例如 Google 協作平台或內嵌視窗）限制了直接列印。請將 HTML 檔案下載後改用 Chrome／Safari 開啟，或使用快捷鍵（Mac：Cmd + P／Windows：Ctrl + P）列印。";
+        hintEl.textContent = "若未彈出列印視窗，代表目前視窗限制了直接列印；請下載檔案後用 Chrome／Safari 開啟，或改由瀏覽器選單列印（Mac：Cmd + P／Windows：Ctrl + P）。";
         hintEl.hidden = false;
       }
     }, 400);
@@ -1758,21 +1726,21 @@
 
   function copyAllNotes() {
     var lines = [];
-    lines.push("【三角形的三心・三段考前掃雷 5 題急救包｜" + AUTHOR + "】");
-    lines.push("已完成自檢：" + countQuizDone() + " / 5 題｜已填寫筆記：" + countNoteDone() + " / 5 題");
+    lines.push("【" + AUTHOR + "｜三角形的三心・三段考前掃雷 5 題急救包】");
+    lines.push("已完成自檢：" + countDone() + " / 5 題｜已填反思筆記：" + countNotes() + " / 5 題");
     lines.push("━━━━━━━━━━━━━━━━━━━━");
     QUESTIONS.forEach(function (q) {
       var st = state.q[q.id];
-      lines.push("第 " + q.id + " 題｜" + q.shortTitle + "（參考答案：" + q.answerShort + "）");
+      lines.push("第 " + q.id + " 題｜" + q.title);
       lines.push("・我一開始直覺想到的做法：" + (st.noteA.trim() || "（尚未填寫）"));
-      lines.push("・這題真正的陷阱／考場提醒：" + (st.noteB.trim() || "（尚未填寫）"));
+      lines.push("・這題真正的陷阱與考場提醒：" + (st.noteB.trim() || "（尚未填寫）"));
       lines.push("");
     });
     var text = lines.join("\n");
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast("已複製所有反思筆記");
+        showToast("已複製全部反思筆記");
       }).catch(function () {
         fallbackCopy(text);
       });
@@ -1790,7 +1758,7 @@
     ta.select();
     try {
       document.execCommand("copy");
-      showToast("已複製所有反思筆記");
+      showToast("已複製全部反思筆記");
     } catch (e) {
       showToast("請手動選取文字複製");
     }
@@ -1801,16 +1769,16 @@
     var itemsHtml = QUESTIONS.map(function (q) {
       var st = state.q[q.id];
       return '<div class="print-item">' +
-        '<h3>第 ' + q.id + ' 題｜' + q.shortTitle + '（' + q.core + '・' + q.diff + '）</h3>' +
-        '<p><strong>核心陷阱：</strong>' + q.warn + '</p>' +
+        '<h3>第 ' + q.id + ' 題｜' + q.title + '（' + q.core + '・' + q.diff + '）</h3>' +
         '<p>' + q.text + '</p>' +
         '<div class="print-svg aux-visible">' + getSVG(q.id) + '</div>' +
+        '<p style="font-size:11.5px;color:#52606D;text-align:center;">' + q.caption + '</p>' +
         '<p><strong>完整詳解：</strong>' + q.solution + '</p>' +
         '<p><strong>易錯提醒：</strong>' + q.reminder + '</p>' +
         '<div class="print-notes">' +
           '<p><strong>我一開始直覺想到的做法：</strong></p>' +
           '<div class="print-line">' + escapeHtml(st.noteA) + '</div>' +
-          '<p><strong>這題真正的陷阱／考場提醒：</strong></p>' +
+          '<p><strong>這題真正的陷阱與考場提醒：</strong></p>' +
           '<div class="print-line">' + escapeHtml(st.noteB) + '</div>' +
         '</div>' +
       '</div>';
@@ -1822,18 +1790,18 @@
       if (st.selectedOpt !== null) {
         res = q.options[st.selectedOpt].correct ? "✓ 正確" : "再檢討";
       }
-      return '<tr><td>第 ' + q.id + ' 題</td><td>' + q.core + '</td><td>' + res + '</td><td>' + escapeHtml(st.noteA || "—") + '</td><td>' + escapeHtml(st.noteB || "—") + '</td></tr>';
+      return '<tr><td>第 ' + q.id + ' 題</td><td>' + q.title + '</td><td>' + res + '</td><td>' + escapeHtml(st.noteA || "—") + '</td><td>' + escapeHtml(st.noteB || "—") + '</td></tr>';
     }).join("");
 
     document.getElementById("print-view").innerHTML = '' +
       '<div class="print-header">' +
         '<h1>三角形的三心・三段考前掃雷 5 題急救包</h1>' +
-        '<p class="print-author">' + AUTHOR + '｜國九上第三次段考・約 20～30 分鐘快速掃雷</p>' +
+        '<p>' + AUTHOR + '｜國九・第三次段考（三段）考前掃雷</p>' +
       '</div>' +
       itemsHtml +
       '<div class="print-summary-card">' +
         '<h2>複盤總表</h2>' +
-        '<table><thead><tr><th>題號</th><th>考點</th><th>自檢</th><th>直覺做法</th><th>陷阱／提醒</th></tr></thead><tbody>' + summaryRows + '</tbody></table>' +
+        '<table><thead><tr><th>題號</th><th>題目標題</th><th>自檢</th><th>一開始直覺做法</th><th>陷阱與考場提醒</th></tr></thead><tbody>' + summaryRows + '</tbody></table>' +
       '</div>' +
       '<div class="print-summary-card">' +
         '<h2>三心 3 分鐘速查卡</h2>' +
@@ -1842,7 +1810,7 @@
   }
 
   function renderAll() {
-    renderNav();
+    renderHeaderAndNav();
     if (state.tab === "summary") {
       renderSummary();
     } else {
