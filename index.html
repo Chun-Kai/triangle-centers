@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>三角形的三心・三段考前掃雷 5 題急救包</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5e0d5;
+    --primary: #0f766e;
+    --primary-soft: #e6f4f1;
+    --primary-dark: #115e59;
+    --amber: #b45309;
+    --amber-soft: #fef9ec;
+    --amber-border: #d97706;
+    --red-soft: #fef2f2;
+    --red-text: #b91c1c;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(30, 41, 59, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* 頂部介紹區 */
+  .hero {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 12px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid #f5d08a;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 10px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .hero-desc {
+    font-size: 14.5px;
+    color: #334155;
+    margin: 0 0 12px;
+    line-height: 1.7;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* 黏頂進度與分頁導覽列 */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 244, 238, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px 10px;
+  }
+
+  .sticky-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .progress-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: #e2ddd2;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #14b8a6);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .tabs-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .tab-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+  }
+
+  .tab-btn.done:not(.active) {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  /* 主容器 */
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1.25;
+  }
+
+  .tag-q {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .tag-diff {
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .tag-warn {
+    background: var(--red-soft);
+    color: var(--red-text);
+    border: 1px solid #fecaca;
+  }
+
+  .q-title {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 2px 0 10px;
+    color: var(--text);
+    line-height: 1.38;
+  }
+
+  .q-text {
+    font-size: 16px;
+    margin: 0 0 16px;
+    color: var(--text);
+    line-height: 1.72;
+  }
+
+  /* SVG 幾何圖區 */
+  .svg-card {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .svg-card svg {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto;
+    user-select: none;
+  }
+
+  .svg-card svg text {
+    font-family: "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    paint-order: stroke;
+    stroke: #fcfbf8;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  /* 輔助線平滑開關 */
+  .aux-layer {
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  .aux-visible .aux-layer {
+    opacity: 1;
+  }
+
+  .aux-toggle-btn {
+    margin-top: 10px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .aux-toggle-btn.on {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .aux-toggle-btn:active {
+    transform: scale(0.98);
+  }
+
+  .aux-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+
+  /* 區塊分隔 */
+  .block {
+    border-top: 1px dashed var(--border);
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .block-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .step-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid #f5d08a;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  /* 考前快速自檢 */
+  .quiz-prompt {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #334155;
+    margin: 0 0 10px;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 480px) {
+    .quiz-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .quiz-btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1.4;
+  }
+
+  .quiz-btn:active {
+    transform: scale(0.985);
+  }
+
+  .quiz-btn.is-correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #065f46;
+  }
+
+  .quiz-btn.is-wrong {
+    border-color: var(--amber-border);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.ok {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    color: #065f46;
+  }
+
+  .feedback-box.warn {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber-border);
+    color: #78350f;
+  }
+
+  /* 蘇格拉底 3 段引導 */
+  .hint-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hint-unlock-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--amber-border);
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .hint-unlock-btn:active {
+    transform: scale(0.99);
+  }
+
+  .hint-item {
+    background: var(--amber-soft);
+    border: 1px solid #f5d08a;
+    border-left: 4px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #78350f;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .hint-item small {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--amber);
+    margin-bottom: 3px;
+  }
+
+  .hint-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+
+  .text-link-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    min-height: 44px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  /* 完整解法 */
+  .sol-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .sol-btn.open {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .sol-box {
+    margin-top: 12px;
+    background: var(--primary-soft);
+    border: 1px solid #99f6e4;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    color: #134e4a;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .sol-box p {
+    margin: 0 0 8px;
+  }
+
+  .sol-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 反思留白區 */
+  .save-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .save-status.show {
+    opacity: 1;
+  }
+
+  .reflect-wrap {
+    background: var(--amber-soft);
+    border: 1px solid #f5d08a;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .reflect-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #78350f;
+    margin-bottom: 6px;
+  }
+
+  .reflect-input {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #e5d5b0;
+    background: #ffffff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+    margin-bottom: 12px;
+  }
+
+  .reflect-input:last-child {
+    margin-bottom: 0;
+  }
+
+  .reflect-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* 底部操作列 */
+  .bottom-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .mark-done-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mark-done-btn.is-done {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .pager-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pager-btn {
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .pager-btn.next {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .pager-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* 複盤總表 */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 560px;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    border: 1px solid var(--border);
+    padding: 10px 9px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .summary-table th {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .summary-row-click {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .summary-row-click:hover {
+    background: #fcfbf8;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-ok {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .status-todo {
+    background: #f1f5f9;
+    color: var(--muted);
+  }
+
+  .empty-note {
+    color: #94a3b8;
+    font-style: italic;
+  }
+
+  /* 三心 3 分鐘速查卡 */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 560px) {
+    .cheat-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .cheat-card {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13.5px;
+  }
+
+  .cheat-card.in {
+    border-top-color: var(--amber-border);
+  }
+
+  .cheat-card.cent {
+    border-top-color: #334155;
+  }
+
+  .cheat-card h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .cheat-card ul {
+    margin: 0;
+    padding-left: 17px;
+    line-height: 1.6;
+  }
+
+  /* 複盤按鈕區 */
+  .action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-action {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-action.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-action.danger {
+    background: var(--red-soft);
+    border-color: #fecaca;
+    color: var(--red-text);
+  }
+
+  .inline-confirm {
+    background: var(--red-soft);
+    border: 1.5px solid #fca5a5;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7f1d1d;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .confirm-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .confirm-btns button {
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-yes {
+    background: var(--red-text);
+    border: 1.5px solid var(--red-text);
+    color: #ffffff;
+  }
+
+  .btn-no {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+  }
+
+  /* 頁尾 */
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 22px;
+    padding: 0 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--text);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.24s ease;
+    z-index: 100;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 列印樣式：輸出完整 5 題＋輔助線 SVG＋參考答案＋筆記 */
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      color: #000000;
+    }
+    .sticky-nav,
+    #main-view,
+    .toast {
+      display: none !important;
+    }
+    .hero {
+      padding-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #0f766e;
+      margin-bottom: 12px;
+    }
+    .print-only {
+      display: block !important;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .print-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .print-item h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .print-item p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    .print-svg {
+      max-width: 300px;
+      margin: 8px auto;
+    }
+    .print-svg .aux-layer {
+      opacity: 1 !important;
+    }
+    .print-notes {
+      border-top: 1px dashed #94a3b8;
+      margin-top: 8px;
+      padding-top: 6px;
+      font-size: 12.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">國九上第三次段考（三段）考前掃雷版</div>
+  <h1>三角形的三心・高頻陷阱 5 題急救包</h1>
+  <p class="hero-desc">考前花 20～30 分鐘快速掃雷：平常分開練都很順，一到段考三個觀念混在同一張考卷、甚至換個直角頂點，就容易反射套錯公式。先打開輔助線自己想，再逐段點開蘇格拉底式提問，把真正會掉分的坑先補起來。</p>
+  <div class="hero-pills">
+    <span class="pill">建議 20～30 分鐘</span>
+    <span class="pill">5 大三段高頻雷區</span>
+    <span class="pill">離線可用・筆記本機自動儲存</span>
+  </div>
+</header>
+
+<nav class="sticky-nav" aria-label="掃雷進度與題目導覽">
+  <div class="sticky-inner">
+    <div class="progress-row">
+      <span class="progress-label" id="progress-label">已掃雷 0 / 5 題</span>
+      <span class="progress-pct" id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="tabs-scroll" id="tabs-bar"></div>
+  </div>
+</nav>
+
+<main class="container">
+  <div id="main-view"></div>
+  <div id="print-view" class="print-only"></div>
+  <footer class="footer-note">原創數據與情境設計・免註冊離線版｜筆記僅儲存於你的瀏覽器本機</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "triangle_centers_exam3_v1";
+
+  var QUESTIONS = [
+    {
+      id: 1,
+      shortTitle: "外心位置與鈍角陷阱",
+      core: "外心・鈍角三角形",
+      diff: "基礎必拿",
+      warn: "鈍角盲套 ∠BOC ＝ 2∠A",
+      answerShort: "外部；140°",
+      text: "在 △ABC 中，點 O 為外心，已知 ∠B ＝ 32°、∠C ＝ 38°。請問：(1) 外心 O 位於 △ABC 的內部、邊上還是外部？(2) ∠BOC 為幾度？（註：國中幾何未特別說明時，∠BOC 指小於 180° 的夾角。）",
+      auxNote: "輔助線提示：顯示外接圓、外心 O、等長半徑 R 與優弧／劣弧關係。",
+      quizPrompt: "考前快速自檢：∠BOC 應該是幾度、外心在哪裡？",
+      options: [
+        {
+          label: "外部；140°",
+          correct: true,
+          feedback: "✓ 避開了鈍角陷阱！記得確認你能不能說出為什麼，並把思路記在下面反思區，考場看到鈍角要先畫外接圓。"
+        },
+        {
+          label: "外部；220°",
+          correct: false,
+          feedback: "位置判斷對了，但 220° 是優弧 BC 的度數，國中寫 ∠BOC 通常指小於 180° 的夾角喔！往下點開引導看看。"
+        },
+        {
+          label: "內部；140°",
+          correct: false,
+          feedback: "先算算看 ∠A 是銳角還是鈍角，鈍角三角形的外心不會躲在裡面喔。"
+        },
+        {
+          label: "內部；70°",
+          correct: false,
+          feedback: "外心是圓心角不是等角，而且這題 ∠A ＝ 110° 是鈍角，建議點開第 1 步引導。"
+        }
+      ],
+      hints: [
+        "先算出 ∠A，它是銳角、直角還是鈍角？這樣的三角形，外心會落在哪裡？",
+        "試著以 O 為圓心畫出外接圓，想一想：頂點 A 落在連接 B、C 的「劣弧」還是「優弧」上？",
+        "既然圓周角 ∠A 對到的是優弧 BC，那優弧 BC 是幾度？剩下的劣弧 BC（也就是小於 180° 的圓心角 ∠BOC）又該怎麼算？"
+      ],
+      solution: "∠A ＝ 180° － 32° － 38° ＝ 110°（鈍角），故外心 O 落在 <strong>外部</strong>（BC 邊外側）。優弧 BC ＝ 2 × 110° ＝ 220°，因此 ∠BOC ＝ 劣弧 BC ＝ 360° － 220° ＝ <strong>140°</strong>。",
+      reminder: "鈍角外心角度公式為 360° － 2∠A，不要反射寫出 220°。"
+    },
+    {
+      id: 2,
+      shortTitle: "外心 vs 內心「等距」與面積反推",
+      core: "外心・內心・半徑與面積",
+      diff: "基礎偏中",
+      warn: "外心/內心等距對象搞混",
+      answerShort: "R＝8.5、r＝3、面積＝25.5",
+      text: "直角 △ABC 中，∠C ＝ 90°，兩股 AC ＝ 8 公分、BC ＝ 15 公分。若 O 為外心、I 為內心，求：(1) 外接圓半徑 R；(2) 內切圓半徑 r；(3) △IAB 的面積。",
+      auxNote: "輔助線提示：顯示外心 O 與外接圓、內心 I 與內切圓，以及 △IAB 填色與高 r。",
+      quizPrompt: "考前快速自檢：(R, r, △IAB 面積) 這一組數據哪個正確？",
+      options: [
+        {
+          label: "R ＝ 8.5、r ＝ 3、面積 ＝ 25.5",
+          correct: true,
+          feedback: "✓ 觀念很穩，外心看斜邊一半、內心看面積與周長，沒有混用！確認自己能寫出完整算式即可。"
+        },
+        {
+          label: "R ＝ 8.5、r ＝ 3、面積 ＝ 20",
+          correct: false,
+          feedback: "R 和 r 都算對了！檢查一下 △IAB 的底邊是斜邊 AB（17），不是另一股或算錯 ½ 喔。"
+        },
+        {
+          label: "R ＝ 8.5、r ＝ 6、面積 ＝ 51",
+          correct: false,
+          feedback: "你把直角三角形內切圓半徑公式少除以 2，或是面積公式忘了乘 ½！往下看看引導吧。"
+        },
+        {
+          label: "R ＝ 17、r ＝ 3、面積 ＝ 25.5",
+          correct: false,
+          feedback: "17 是斜邊「直徑」，外接圓半徑 R 還要再除以 2 喔！"
+        }
+      ],
+      hints: [
+        "先想「誰到頂點等距、誰到三邊等距」——在直角三角形裡，外心 O 剛好卡在斜邊的什麼位置？先算出斜邊 AB 就能得到 R 嗎？",
+        "把內心 I 與 A、B、C 三頂點連起來，大三角形會被切成三個小三角形；這三個小三角形的「高」都等於什麼？",
+        "先算出整個 △ABC 的面積，再用「面積 ＝ ½ × 周長 × r」求出 r，最後回頭算 △IAB 的面積（並檢驗三個小三角形加起來是否回到原面積）。"
+      ],
+      solution: "斜邊 AB ＝ √(8² ＋ 15²) ＝ 17，故 <strong>R ＝ 17 ÷ 2 ＝ 8.5 公分</strong>。大面積 ＝ ½ × 8 × 15 ＝ 60、周長 ＝ 8 ＋ 15 ＋ 17 ＝ 40，得 ½ × 40 × r ＝ 60，故 <strong>r ＝ 3 公分</strong>（驗算直角速算式：(8 ＋ 15 － 17) ÷ 2 ＝ 3）。△IAB 面積 ＝ ½ × 17 × 3 ＝ <strong>25.5 平方公分</strong>（驗算：12 ＋ 22.5 ＋ 25.5 ＝ 60）。",
+      reminder: "外心 O 到「三頂點」等距（R），內心 I 到「三邊」等距（r）；求子三角形面積時，高一律是 r。"
+    },
+    {
+      id: 3,
+      shortTitle: "內心角度逆推（破除死背 90° ＋ ½∠A）",
+      core: "內心・角度逆推",
+      diff: "中等鑑別",
+      warn: "盲套 ∠AIC ＝ 90° ＋ ½∠A",
+      answerShort: "∠A＝42°、∠B＝68°、∠C＝70°",
+      text: "在 △ABC 中，點 I 為內心。已知 ∠AIC ＝ 124°，且 ∠A ∶ ∠C ＝ 3 ∶ 5，求 ∠A、∠B、∠C 各為幾度？",
+      auxNote: "輔助線提示：顯示虛線 IB、A/C 兩處等角記號，並突出 △IAC 與 124° 對到的頂角 ∠B。",
+      quizPrompt: "考前快速自檢：這題 ∠B 是幾度？",
+      options: [
+        {
+          label: "68°",
+          correct: true,
+          feedback: "✓ 沒被字母騙到！你準確抓到 ∠AIC 對到的是「沒出現的那個頂點 B」。"
+        },
+        {
+          label: "42°",
+          correct: false,
+          feedback: "這不是 ∠B 喔！42° 是利用 3 ∶ 5 分配後算出的 ∠A。"
+        },
+        {
+          label: "124° － 90° ＝ 34°",
+          correct: false,
+          feedback: "34° 只有「一半」的頂角！記得 90° ＋ ½∠B ＝ 124° 之後要乘以 2。"
+        },
+        {
+          label: "56°",
+          correct: false,
+          feedback: "56° 是 ½∠A ＋ ½∠C，別忘了還原成 ∠A ＋ ∠C ＝ 112°，再用 180° 去扣喔。"
+        }
+      ],
+      hints: [
+        "內心是哪三條線的交點？在 △IAC 裡面，∠IAC 和 ∠ICA 分別是原本哪兩個角的一半？",
+        "用 △IAC 的內角和是 180°，算出 ∠IAC ＋ ∠ICA 之後，你就能直接知道 ∠A ＋ ∠C 是幾度了嗎？",
+        "已知 ∠A ＋ ∠C 和比例 3 ∶ 5，先求出 ∠A 和 ∠C，剩下的 ∠B 就出來了——回頭檢查一下：∠AIC ＝ 124° 對應的是哪個角？"
+      ],
+      solution: "∠IAC ＋ ∠ICA ＝ 180° － 124° ＝ 56°，故 ∠A ＋ ∠C ＝ 2 × 56° ＝ 112°，<strong>∠B ＝ 180° － 112° ＝ 68°</strong>。再依 3 ∶ 5 分配得 <strong>∠A ＝ 112° × (3 ÷ 8) ＝ 42°</strong>、<strong>∠C ＝ 112° × (5 ÷ 8) ＝ 70°</strong>（驗算：90° ＋ ½ × 68° ＝ 124°，42° ＋ 68° ＋ 70° ＝ 180°）。",
+      reminder: "內心夾角公式對到的永遠是「三角形中沒出現在這個夾角裡的那個頂點」，別只背 ∠A。"
+    },
+    {
+      id: 4,
+      shortTitle: "重心面積六等分與中點延伸",
+      core: "重心・2 ∶ 1 與面積切割",
+      diff: "中偏難・精熟",
+      warn: "2 ∶ 1 寫反或忽略共底等高比例",
+      answerShort: "24、12、6",
+      text: "在 △ABC 中，G 為重心，三條中線 AD、BE、CF 交於 G（其中 D 在 BC 上、E 在 AC 上、F 在 AB 上）。已知 △ABC 面積為 72 平方公分，中線 AD ＝ 18 公分。若另外取 AG 的中點為 P，求：(1) 四邊形 BDGF 的面積；(2) 線段 AG 的長度；(3) △PBF 的面積。",
+      auxNote: "輔助線提示：填色標出四邊形 BDGF（2 份）與 △PBF，並在中線 AD 旁標出三等分 AP＝PG＝GD。",
+      quizPrompt: "考前快速自檢：(四邊形 BDGF, AG 長度, △PBF 面積) 哪組正確？",
+      options: [
+        {
+          label: "24、12、6",
+          correct: true,
+          feedback: "✓ 重心六等分、2 ∶ 1、以及中點減半高全部打通了！記得寫下關鍵原因加深印象。"
+        },
+        {
+          label: "24、6、6",
+          correct: false,
+          feedback: "面積全對，但 AG 是「頂點到重心」，比較長的那一段，比例是 2 ÷ 3 不是 1 ÷ 3。"
+        },
+        {
+          label: "12、12、6",
+          correct: false,
+          feedback: "六等分每塊是 12，而四邊形 BDGF 由 △BDG 和 △BGF 兩塊組成，面積要乘 2 喔。"
+        },
+        {
+          label: "24、12、4",
+          correct: false,
+          feedback: "注意題目問的是 △PBF（跟 △GBF 共底 BF）；P 是 AG 中點，所以高變 ½ 倍，面積是 12 × ½ ＝ 6。"
+        }
+      ],
+      hints: [
+        "三條中線會把 △ABC 切成幾塊面積相等的小三角形？四邊形 BDGF 由其中幾塊組成？",
+        "重心把每條中線分成「頂點到 G ∶ G 到對邊中點」幾比幾？哪一段比較長？",
+        "觀察 △PBF 和 △GBF：它們共用同一條底邊 BF（在線段 AB 上），P 點是 AG 的中點，且 A 點也在線段 AB 上——想一想，P 到線段 AB 的垂直距離，會是 G 到線段 AB 距離的幾分之幾？"
+      ],
+      solution: "每塊小三角形 ＝ 72 ÷ 6 ＝ 12 平方公分，故四邊形 BDGF ＝ 12 × 2 ＝ <strong>24 平方公分</strong>。AG ∶ GD ＝ 2 ∶ 1，故 AG ＝ 18 × (2 ÷ 3) ＝ <strong>12 公分</strong>（此時 AP ＝ PG ＝ GD ＝ 6 公分）。因 P 為 AG 中點且 A 在直線 AB 上，P 到底邊 BF 的高為 G 到 BF 高的一半，故 △PBF ＝ ½ × △GBF ＝ ½ × 12 ＝ <strong>6 平方公分</strong>。",
+      reminder: "也可以用另一種驗算：△ABF ＝ 36，AP ∶ PD ＝ 1 ∶ 2 → △PBF ＝ ½ × △GBF ＝ 6。"
+    },
+    {
+      id: 5,
+      shortTitle: "三心聯動：直角三角形中 OG 的距離",
+      core: "外心・重心聯動（直角）",
+      diff: "進階殺手題",
+      warn: "沒換直角頂點／乘錯 2/3",
+      answerShort: "5 公分",
+      text: "直角 △ABC 中，∠B ＝ 90°，AB ＝ 18 公分、BC ＝ 24 公分。若 O 為外心、G 為重心，求線段 OG 的長度。",
+      auxNote: "輔助線提示：顯示斜邊中點 O、中線 BO、重心 G 與比例 BG ∶ GO ＝ 2 ∶ 1。",
+      quizPrompt: "考前快速自檢：線段 OG 的長度是多少？",
+      options: [
+        {
+          label: "5 公分",
+          correct: true,
+          feedback: "✓ 你一眼看穿「BO 既是外接圓半徑、又是中線」，而且比例抓對了 1 ÷ 3！"
+        },
+        {
+          label: "10 公分",
+          correct: false,
+          feedback: "方向完全正確，只差最後一步！10 公分是「BG」的長度，題目問的是靠中點 O 的「OG」喔。"
+        },
+        {
+          label: "15 公分",
+          correct: false,
+          feedback: "15 公分是整個 BO（＝R）的長度，G 把 BO 分成 2 ∶ 1，OG 只佔三分之一。"
+        },
+        {
+          label: "無法判斷",
+          correct: false,
+          feedback: "點開輔助線看看，外心 O 就在斜邊 AC 中點，連起來的 BO 是什麼特殊的線？"
+        }
+      ],
+      hints: [
+        "∠B ＝ 90°，外心 O 落在斜邊 AC 的哪個特殊位置？如果連起 BO，這條線段在 △ABC 裡同時扮演了什麼角色？",
+        "既然 BO 本身就是一條中線，那重心 G 一定會站在線段 BO 上嗎？而且它會把 BO 分成幾比幾（哪一段靠 B、哪一段靠 O）？",
+        "先用畢氏定理求出斜邊 AC，得到 BO 的長度，再算 OG——最後記得檢查這題跟第 2 題哪裡不一樣（直角頂點換人了）。"
+      ],
+      solution: "斜邊 AC ＝ √(18² ＋ 24²) ＝ 30 公分。因 ∠B ＝ 90°，O 為斜邊 AC 中點，故 BO ＝ R ＝ 30 ÷ 2 ＝ 15 公分，且 BO 即為 AC 邊上的中線。重心 G 必在 BO 上且 BG ∶ GO ＝ 2 ∶ 1，故 <strong>OG ＝ 15 × (1 ÷ 3) ＝ 5 公分</strong>。",
+      reminder: "看到直角三角形同時出現 O 與 G，先找斜邊中點，OG ＝ 斜邊 ÷ 6。"
+    }
+  ];
+
+  function createEmptyState() {
+    var qMap = {};
+    for (var i = 1; i <= 5; i++) {
+      qMap[i] = {
+        auxOpen: false,
+        selectedOpt: null,
+        hintsOpen: 0,
+        solOpen: false,
+        done: false,
+        noteIntuition: "",
+        noteTrap: ""
+      };
+    }
+    return { tab: 1, q: qMap };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createEmptyState();
+      var parsed = JSON.parse(raw);
+      var base = createEmptyState();
+      if (parsed && (parsed.tab === "summary" || (parsed.tab >= 1 && parsed.tab <= 5))) {
+        base.tab = parsed.tab;
+      }
+      if (parsed && parsed.q) {
+        for (var i = 1; i <= 5; i++) {
+          if (parsed.q[i]) {
+            base.q[i] = Object.assign(base.q[i], parsed.q[i]);
+          }
+        }
+      }
+      return base;
+    } catch (e) {
+      return createEmptyState();
+    }
+  }
+
+  var state = loadState();
+  var toastTimer = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // ignore storage errors in private mode
+    }
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isCleared(qId) {
+    var st = state.q[qId];
+    return !!(st.done || st.selectedOpt !== null);
+  }
+
+  function countCleared() {
+    var c = 0;
+    for (var i = 1; i <= 5; i++) {
+      if (isCleared(i)) c++;
+    }
+    return c;
+  }
+
+  /* 精確座標內嵌 SVG */
+  function getSVG(qId) {
+    if (qId === 1) {
+      return '<svg viewBox="0 0 320 236" role="img" aria-label="第 1 題鈍角三角形與外心 O">' +
+        '<g class="aux-layer">' +
+          '<circle cx="160" cy="132" r="84" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>' +
+          '<path d="M 238.9 103.3 A 84 84 0 1 1 81.1 103.3" fill="none" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6,4"/>' +
+          '<line x1="160" y1="132" x2="168.8" y2="48.5" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3"/>' +
+          '<line x1="160" y1="132" x2="81.1" y2="103.3" stroke="#0f766e" stroke-width="1.8"/>' +
+          '<line x1="160" y1="132" x2="238.9" y2="103.3" stroke="#0f766e" stroke-width="1.8"/>' +
+          '<path d="M 184.4 123.1 A 26 26 0 0 0 135.6 123.1" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1.8"/>' +
+          '<text x="160" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">∠BOC ＝ ?</text>' +
+          '<text x="172" y="88" font-size="11" font-weight="800" fill="#0f766e">R</text>' +
+          '<text x="116" y="125" font-size="11" font-weight="800" fill="#0f766e">R</text>' +
+          '<text x="200" y="125" font-size="11" font-weight="800" fill="#0f766e">R</text>' +
+          '<circle cx="160" cy="132" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.4"/>' +
+          '<text x="160" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">O</text>' +
+          '<text x="160" y="230" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">優弧 BC ＝ 2∠A ＝ 220°</text>' +
+        '</g>' +
+        '<polygon points="168.8,48.5 81.1,103.3 238.9,103.3" fill="#0f766e" fill-opacity="0.06" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="168.8" cy="48.5" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="81.1" cy="103.3" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="238.9" cy="103.3" r="3.4" fill="#1e293b"/>' +
+        '<text x="168.8" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
+        '<text x="68" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">B</text>' +
+        '<text x="252" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
+        '<text x="111" y="99" font-size="11" font-weight="700" fill="#334155">32°</text>' +
+        '<text x="195" y="99" font-size="11" font-weight="700" fill="#334155">38°</text>' +
+      '</svg>';
+    }
+
+    if (qId === 2) {
+      return '<svg viewBox="0 0 320 236" role="img" aria-label="第 2 題直角三角形外心 O 與內心 I">' +
+        '<g class="aux-layer">' +
+          '<circle cx="154" cy="120" r="102" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>' +
+          '<line x1="154" y1="120" x2="64" y2="168" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+          '<text x="118" y="150" font-size="11" font-weight="800" fill="#0f766e">R</text>' +
+          '<polygon points="100,132 64,72 244,168" fill="#b45309" fill-opacity="0.16" stroke="none"/>' +
+          '<circle cx="100" cy="132" r="36" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.8"/>' +
+          '<line x1="100" y1="132" x2="64" y2="72" stroke="#b45309" stroke-width="1.5"/>' +
+          '<line x1="100" y1="132" x2="244" y2="168" stroke="#b45309" stroke-width="1.5"/>' +
+          '<line x1="100" y1="132" x2="64" y2="168" stroke="#b45309" stroke-width="1.5"/>' +
+          '<line x1="100" y1="132" x2="116.9" y2="100.2" stroke="#b45309" stroke-width="1.8" stroke-dasharray="3,2"/>' +
+          '<text x="113" y="114" font-size="11" font-weight="800" fill="#b45309">r</text>' +
+          '<circle cx="154" cy="120" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>' +
+          '<text x="166" y="116" font-size="12" font-weight="800" fill="#0f766e">O</text>' +
+          '<circle cx="100" cy="132" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>' +
+          '<text x="89" y="138" font-size="12" font-weight="800" fill="#b45309">I</text>' +
+        '</g>' +
+        '<polygon points="64,168 64,72 244,168" fill="#0f766e" fill-opacity="0.05" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<polyline points="75,168 75,157 64,157" fill="none" stroke="#1e293b" stroke-width="1.6"/>' +
+        '<circle cx="64" cy="168" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="64" cy="72" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="244" cy="168" r="3.4" fill="#1e293b"/>' +
+        '<text x="51" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
+        '<text x="258" y="173" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">B</text>' +
+        '<text x="50" y="174" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
+        '<text x="48" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">8</text>' +
+        '<text x="154" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">15</text>' +
+        '<text x="166" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">?</text>' +
+      '</svg>';
+    }
+
+    if (qId === 3) {
+      return '<svg viewBox="0 0 320 220" role="img" aria-label="第 3 題內心角度逆推">' +
+        '<g class="aux-layer">' +
+          '<polygon points="60,185 189.2,135.4 260,185" fill="#0f766e" fill-opacity="0.14" stroke="none"/>' +
+          '<line x1="189.2" y1="135.4" x2="210.6" y2="49.4" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+          '<text x="95" y="180" font-size="11" font-weight="800" fill="#b45309">○</text>' +
+          '<text x="88" y="167" font-size="11" font-weight="800" fill="#b45309">○</text>' +
+          '<text x="234" y="180" font-size="11" font-weight="800" fill="#b45309">✕</text>' +
+          '<text x="238" y="166" font-size="11" font-weight="800" fill="#b45309">✕</text>' +
+          '<circle cx="210.6" cy="49.4" r="14" fill="#b45309" fill-opacity="0.15" stroke="#b45309" stroke-width="1.5"/>' +
+          '<text x="210.6" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">124° 對到的頂角！</text>' +
+        '</g>' +
+        '<polygon points="60,185 260,185 210.6,49.4" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<line x1="189.2" y1="135.4" x2="60" y2="185" stroke="#0f766e" stroke-width="1.9"/>' +
+        '<line x1="189.2" y1="135.4" x2="260" y2="185" stroke="#0f766e" stroke-width="1.9"/>' +
+        '<circle cx="60" cy="185" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="260" cy="185" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="210.6" cy="49.4" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="189.2" cy="135.4" r="4.3" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>' +
+        '<text x="46" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
+        '<text x="274" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
+        '<text x="226" y="48" font-size="14" font-weight="800" fill="#1e293b">B</text>' +
+        '<text x="176" y="128" font-size="13" font-weight="800" fill="#0f766e">I</text>' +
+        '<text x="186" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">∠AIC ＝ 124°</text>' +
+      '</svg>';
+    }
+
+    if (qId === 4) {
+      return '<svg viewBox="0 0 320 220" role="img" aria-label="第 4 題重心面積六等分與中點 P">' +
+        '<g class="aux-layer">' +
+          '<polygon points="46,188 160,188 150,140 88,116" fill="#0f766e" fill-opacity="0.2" stroke="none"/>' +
+          '<polygon points="140,92 46,188 88,116" fill="#b45309" fill-opacity="0.28" stroke="#b45309" stroke-width="1.7"/>' +
+          '<text x="116" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">2 份</text>' +
+          '<text x="166" y="72" font-size="10.5" font-weight="800" fill="#b45309">AP＝6</text>' +
+          '<text x="166" y="118" font-size="10.5" font-weight="800" fill="#b45309">PG＝6</text>' +
+          '<text x="166" y="168" font-size="10.5" font-weight="800" fill="#b45309">GD＝6</text>' +
+        '</g>' +
+        '<polygon points="130,44 46,188 274,188" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<line x1="130" y1="44" x2="160" y2="188" stroke="#475569" stroke-width="1.6"/>' +
+        '<line x1="46" y1="188" x2="202" y2="116" stroke="#475569" stroke-width="1.6"/>' +
+        '<line x1="274" y1="188" x2="88" y2="116" stroke="#475569" stroke-width="1.6"/>' +
+        '<circle cx="130" cy="44" r="3.2" fill="#1e293b"/>' +
+        '<circle cx="46" cy="188" r="3.2" fill="#1e293b"/>' +
+        '<circle cx="274" cy="188" r="3.2" fill="#1e293b"/>' +
+        '<circle cx="160" cy="188" r="3" fill="#334155"/>' +
+        '<circle cx="202" cy="116" r="3" fill="#334155"/>' +
+        '<circle cx="88" cy="116" r="3" fill="#334155"/>' +
+        '<circle cx="150" cy="140" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>' +
+        '<circle cx="140" cy="92" r="4.1" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>' +
+        '<text x="130" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">A</text>' +
+        '<text x="33" y="194" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">B</text>' +
+        '<text x="288" y="194" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">C</text>' +
+        '<text x="160" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">D</text>' +
+        '<text x="215" y="114" font-size="12.5" font-weight="700" fill="#334155">E</text>' +
+        '<text x="74" y="112" font-size="12.5" font-weight="700" fill="#334155">F</text>' +
+        '<text x="148" y="156" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">G</text>' +
+        '<text x="125" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">P</text>' +
+      '</svg>';
+    }
+
+    if (qId === 5) {
+      return '<svg viewBox="0 0 320 220" role="img" aria-label="第 5 題直角頂點在右下的 OG 聯動圖">' +
+        '<g class="aux-layer">' +
+          '<line x1="260" y1="182" x2="170" y2="114.5" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<line x1="170" y1="114.5" x2="200" y2="137" stroke="#b45309" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<circle cx="170" cy="114.5" r="4.3" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>' +
+          '<circle cx="200" cy="137" r="4.3" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>' +
+          '<text x="160" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">O</text>' +
+          '<text x="195" y="154" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">G</text>' +
+          '<text x="122" y="142" font-size="10.5" font-weight="700" fill="#0f766e">OA ＝ OC</text>' +
+          '<text x="216" y="122" font-size="11" font-weight="800" fill="#b45309">BG ∶ GO ＝ 2 ∶ 1</text>' +
+        '</g>' +
+        '<polygon points="80,182 260,182 260,47" fill="#0f766e" fill-opacity="0.06" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<polyline points="248,182 248,170 260,170" fill="none" stroke="#1e293b" stroke-width="1.8"/>' +
+        '<circle cx="80" cy="182" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="260" cy="182" r="3.4" fill="#1e293b"/>' +
+        '<circle cx="260" cy="47" r="3.4" fill="#1e293b"/>' +
+        '<text x="260" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
+        '<text x="66" y="187" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
+        '<text x="278" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">B (90°)</text>' +
+        '<text x="282" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">18</text>' +
+        '<text x="170" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">24</text>' +
+      '</svg>';
+    }
+    return "";
+  }
+
+  function renderNav() {
+    var cleared = countCleared();
+    document.getElementById("progress-label").textContent = "已掃雷 " + cleared + " / 5 題";
+    var pct = Math.round((cleared / 5) * 100);
+    document.getElementById("progress-pct").textContent = pct + "%";
+    document.getElementById("progress-fill").style.width = pct + "%";
+
+    var html = "";
+    for (var i = 1; i <= 5; i++) {
+      var cls = "tab-btn";
+      if (state.tab === i) cls += " active";
+      if (isCleared(i)) cls += " done";
+      html += '<button type="button" class="' + cls + '" data-tab="' + i + '">' +
+        (isCleared(i) ? "✓ " : "") + "第 " + i + " 題</button>";
+    }
+    var sumCls = "tab-btn" + (state.tab === "summary" ? " active" : "");
+    html += '<button type="button" class="' + sumCls + '" data-tab="summary">複盤總表</button>';
+
+    var bar = document.getElementById("tabs-bar");
+    bar.innerHTML = html;
+    bar.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = btn.getAttribute("data-tab");
+        state.tab = (t === "summary") ? "summary" : parseInt(t, 10);
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function renderQuestion(qId) {
+    var q = QUESTIONS[qId - 1];
+    var st = state.q[qId];
+
+    var optsHtml = q.options.map(function (opt, idx) {
+      var cls = "quiz-btn";
+      if (st.selectedOpt === idx) {
+        cls += opt.correct ? " is-correct" : " is-wrong";
+      }
+      return '<button type="button" class="' + cls + '" data-opt="' + idx + '">' + opt.label + '</button>';
+    }).join("");
+
+    var feedbackHtml = "";
+    if (st.selectedOpt !== null && q.options[st.selectedOpt]) {
+      var chosen = q.options[st.selectedOpt];
+      feedbackHtml = '<div class="feedback-box ' + (chosen.correct ? "ok" : "warn") + '">' + chosen.feedback + '</div>';
+    }
+
+    var hintsHtml = "";
+    for (var i = 0; i < 3; i++) {
+      if (i < st.hintsOpen) {
+        hintsHtml += '<div class="hint-item"><small>第 ' + (i + 1) + ' 步引導</small>' + q.hints[i] + '</div>';
+      } else if (i === st.hintsOpen) {
+        hintsHtml += '<button type="button" class="hint-unlock-btn" data-unlock="' + (i + 1) + '">點開第 ' + (i + 1) + ' 步引導</button>';
+      }
+    }
+
+    var html = '' +
+      '<article class="card">' +
+        '<div class="meta-row">' +
+          '<span class="tag tag-q">第 ' + q.id + ' 題</span>' +
+          '<span class="tag tag-diff">' + q.core + '・' + q.diff + '</span>' +
+          '<span class="tag tag-warn">三段警示：' + q.warn + '</span>' +
+        '</div>' +
+        '<h2 class="q-title">' + q.shortTitle + '</h2>' +
+        '<p class="q-text">' + q.text + '</p>' +
+
+        '<div class="svg-card ' + (st.auxOpen ? "aux-visible" : "") + '" id="svg-card">' +
+          getSVG(q.id) +
+          '<button type="button" class="aux-toggle-btn ' + (st.auxOpen ? "on" : "") + '" id="btn-aux">' +
+            (st.auxOpen ? "隱藏輔助線" : "顯示輔助線") +
+          '</button>' +
+          '<p class="aux-note">' + q.auxNote + '</p>' +
+        '</div>' +
+
+        '<section class="block">' +
+          '<div class="block-head"><h3 class="block-title">考前快速自檢</h3></div>' +
+          '<p class="quiz-prompt">' + q.quizPrompt + '</p>' +
+          '<div class="quiz-grid">' + optsHtml + '</div>' +
+          feedbackHtml +
+        '</section>' +
+
+        '<section class="block">' +
+          '<div class="block-head">' +
+            '<h3 class="block-title">蘇格拉底式 3 段逐段引導</h3>' +
+            '<span class="step-badge">' + st.hintsOpen + ' / 3 步</span>' +
+          '</div>' +
+          '<div class="hint-stack">' + hintsHtml + '</div>' +
+          (st.hintsOpen > 0 ? '<div class="hint-actions"><button type="button" class="text-link-btn" id="btn-collapse-hints">收合全部引導</button></div>' : '') +
+        '</section>' +
+
+        '<section class="block">' +
+          '<button type="button" class="sol-btn ' + (st.solOpen ? "open" : "") + '" id="btn-sol">' +
+            (st.solOpen ? "收合完整解法與考場提醒 ▲" : "展開完整解法與考場提醒 ▼") +
+          '</button>' +
+          (st.solOpen ? (
+            '<div class="sol-box">' +
+              '<p><strong>完整推導：</strong>' + q.solution + '</p>' +
+              '<p><strong>考場提醒：</strong>' + q.reminder + '</p>' +
+            '</div>'
+          ) : '') +
+        '</section>' +
+
+        '<section class="block">' +
+          '<div class="block-head">' +
+            '<h3 class="block-title">考前反思留白區</h3>' +
+            '<span class="save-status" id="save-status">已自動儲存</span>' +
+          '</div>' +
+          '<div class="reflect-wrap">' +
+            '<label class="reflect-label" for="note-int">我一開始直覺想到的做法：</label>' +
+            '<textarea id="note-int" class="reflect-input" placeholder="記下第一眼的想法，方便考前對照…">' + escapeHtml(st.noteIntuition) + '</textarea>' +
+            '<label class="reflect-label" for="note-trap">這題真正的三段陷阱是：</label>' +
+            '<textarea id="note-trap" class="reflect-input" placeholder="寫給進考場前的自己一句提醒…">' + escapeHtml(st.noteTrap) + '</textarea>' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="bottom-actions">' +
+          '<button type="button" class="mark-done-btn ' + (st.done ? "is-done" : "") + '" id="btn-done">' +
+            (st.done ? "✓ 已掃雷（點按可取消）" : "標記已掃雷") +
+          '</button>' +
+          '<div class="pager-row">' +
+            '<button type="button" class="pager-btn" id="btn-prev" ' + (q.id === 1 ? "disabled" : "") + '>← 上一題</button>' +
+            '<button type="button" class="pager-btn next" id="btn-next">' + (q.id === 5 ? "查看複盤總表 →" : "下一題 →") + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+
+    var view = document.getElementById("main-view");
+    view.innerHTML = html;
+
+    // 輔助線開關
+    document.getElementById("btn-aux").addEventListener("click", function () {
+      st.auxOpen = !st.auxOpen;
+      saveState();
+      var card = document.getElementById("svg-card");
+      card.classList.toggle("aux-visible", st.auxOpen);
+      this.classList.toggle("on", st.auxOpen);
+      this.textContent = st.auxOpen ? "隱藏輔助線" : "顯示輔助線";
+    });
+
+    // 自檢選項
+    view.querySelectorAll("[data-opt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        st.selectedOpt = parseInt(btn.getAttribute("data-opt"), 10);
+        saveState();
+        renderNav();
+        renderQuestion(qId);
+      });
+    });
+
+    // 逐段引導
+    view.querySelectorAll("[data-unlock]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        st.hintsOpen = parseInt(btn.getAttribute("data-unlock"), 10);
+        saveState();
+        renderQuestion(qId);
+      });
+    });
+
+    var colBtn = document.getElementById("btn-collapse-hints");
+    if (colBtn) {
+      colBtn.addEventListener("click", function () {
+        st.hintsOpen = 0;
+        saveState();
+        renderQuestion(qId);
+      });
+    }
+
+    // 完整解法
+    document.getElementById("btn-sol").addEventListener("click", function () {
+      st.solOpen = !st.solOpen;
+      saveState();
+      renderQuestion(qId);
+    });
+
+    // 反思自動儲存
+    var saveTimer = null;
+    function flashSaved() {
+      var el = document.getElementById("save-status");
+      if (!el) return;
+      el.classList.add("show");
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 1600);
+    }
+
+    document.getElementById("note-int").addEventListener("input", function (e) {
+      st.noteIntuition = e.target.value;
+      saveState();
+      flashSaved();
+      renderPrint();
+    });
+
+    document.getElementById("note-trap").addEventListener("input", function (e) {
+      st.noteTrap = e.target.value;
+      saveState();
+      flashSaved();
+      renderPrint();
+    });
+
+    // 標記已掃雷
+    document.getElementById("btn-done").addEventListener("click", function () {
+      st.done = !st.done;
+      saveState();
+      renderNav();
+      renderQuestion(qId);
+      showToast(st.done ? "已標記第 " + qId + " 題掃雷完成！" : "已取消完成標記");
+    });
+
+    // 上一題 / 下一題
+    document.getElementById("btn-prev").addEventListener("click", function () {
+      if (qId > 1) {
+        state.tab = qId - 1;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", function () {
+      state.tab = (qId === 5) ? "summary" : (qId + 1);
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function renderSummary() {
+    var rowsHtml = QUESTIONS.map(function (q) {
+      var st = state.q[q.id];
+      var cleared = isCleared(q.id);
+      var intText = st.noteIntuition.trim() ? escapeHtml(st.noteIntuition) : '<span class="empty-note">尚未填寫</span>';
+      var trapText = st.noteTrap.trim() ? escapeHtml(st.noteTrap) : '<span class="empty-note">尚未填寫</span>';
+      return '<tr class="summary-row-click" data-jump="' + q.id + '">' +
+        '<td><strong>第 ' + q.id + ' 題</strong></td>' +
+        '<td>' + q.core + '</td>' +
+        '<td>' + q.warn + '</td>' +
+        '<td><strong>' + q.answerShort + '</strong></td>' +
+        '<td><span class="status-pill ' + (cleared ? "status-ok" : "status-todo") + '">' + (cleared ? "已掃雷" : "待完成") + '</span></td>' +
+        '<td><div><strong>直覺：</strong>' + intText + '</div><div style="margin-top:4px;"><strong>陷阱：</strong>' + trapText + '</div></td>' +
+      '</tr>';
+    }).join("");
+
+    var html = '' +
+      '<section class="card">' +
+        '<h2 class="q-title" style="margin-bottom:6px;">考前掃雷結果總表</h2>' +
+        '<p class="aux-note" style="text-align:left;margin:0 0 12px;">點擊任一列即可直接跳回該題修改或重看引導。</p>' +
+        '<div class="table-scroll">' +
+          '<table class="summary-table">' +
+            '<thead><tr>' +
+              '<th>題號</th><th>核心觀念</th><th>考場常見陷阱</th><th>參考答案</th><th>掃雷狀態</th><th>反思筆記摘要</th>' +
+            '</tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2 class="q-title" style="margin-bottom:12px;">三段考前 3 分鐘速查卡</h2>' +
+        '<div class="cheat-grid">' +
+          '<div class="cheat-card">' +
+            '<h4>外心 O</h4>' +
+            '<ul>' +
+              '<li>三邊中垂線交點</li>' +
+              '<li>到三頂點等距（R）</li>' +
+              '<li>銳內、直斜邊中點、鈍外部</li>' +
+              '<li>留意鈍角 ∠BOC ＝ 360° － 2∠A</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="cheat-card in">' +
+            '<h4>內心 I</h4>' +
+            '<ul>' +
+              '<li>三內角平分線交點</li>' +
+              '<li>到三邊等距（r）</li>' +
+              '<li>必在內部</li>' +
+              '<li>面積 ＝ ½ × 周長 × r、∠AIC ＝ 90° ＋ ½∠B</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="cheat-card cent">' +
+            '<h4>重心 G</h4>' +
+            '<ul>' +
+              '<li>三中線交點</li>' +
+              '<li>頂點到 G ∶ G 到對邊中點 ＝ 2 ∶ 1</li>' +
+              '<li>必在內部</li>' +
+              '<li>六小塊等積；直角時 OG ＝ 斜邊 ÷ 6</li>' +
+            '</ul>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="action-group">' +
+          '<button type="button" class="btn-action primary" id="btn-copy">複製全部反思筆記</button>' +
+          '<button type="button" class="btn-action" id="btn-print">列印／存成 PDF</button>' +
+          '<button type="button" class="btn-action danger" id="btn-reset-ask">重置練習紀錄</button>' +
+          '<div id="confirm-area"></div>' +
+        '</div>' +
+      '</section>';
+
+    var view = document.getElementById("main-view");
+    view.innerHTML = html;
+
+    view.querySelectorAll("[data-jump]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        state.tab = parseInt(row.getAttribute("data-jump"), 10);
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", copyAllNotes);
+    document.getElementById("btn-print").addEventListener("click", function () {
+      renderPrint();
+      window.print();
+    });
+
+    document.getElementById("btn-reset-ask").addEventListener("click", function () {
+      var area = document.getElementById("confirm-area");
+      area.innerHTML = '<div class="inline-confirm">' +
+        '確定清空所有自檢、反思筆記與進度？' +
+        '<div class="confirm-btns">' +
+          '<button type="button" class="btn-yes" id="btn-confirm-yes">確定重置</button>' +
+          '<button type="button" class="btn-no" id="btn-confirm-no">取消</button>' +
+        '</div>' +
+      '</div>';
+      document.getElementById("btn-confirm-yes").addEventListener("click", function () {
+        state = createEmptyState();
+        saveState();
+        renderAll();
+        showToast("已清空所有練習紀錄與筆記");
+      });
+      document.getElementById("btn-confirm-no").addEventListener("click", function () {
+        area.innerHTML = "";
+      });
+    });
+  }
+
+  function copyAllNotes() {
+    var lines = [];
+    lines.push("《三角形的三心・三段考前掃雷 5 題急救包》反思筆記");
+    lines.push("掃雷進度：" + countCleared() + " / 5 題");
+    lines.push("━━━━━━━━━━━━━━━━━━━━");
+    QUESTIONS.forEach(function (q) {
+      var st = state.q[q.id];
+      lines.push("第 " + q.id + " 題｜" + q.shortTitle + "（" + (isCleared(q.id) ? "已掃雷" : "待完成") + "）");
+      lines.push("・參考答案：" + q.answerShort);
+      lines.push("・我一開始直覺想到的做法：" + (st.noteIntuition.trim() || "（尚未填寫）"));
+      lines.push("・這題真正的三段陷阱是：" + (st.noteTrap.trim() || "（尚未填寫）"));
+      lines.push("");
+    });
+    var text = lines.join("\n");
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("已複製到剪貼簿");
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("已複製到剪貼簿");
+    } catch (e) {
+      showToast("請手動選取文字複製");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function renderPrint() {
+    var html = QUESTIONS.map(function (q) {
+      var st = state.q[q.id];
+      return '<div class="print-item">' +
+        '<h3>第 ' + q.id + ' 題｜' + q.shortTitle + '（' + q.core + '・' + q.diff + '）</h3>' +
+        '<p><strong>三段警示：</strong>' + q.warn + '</p>' +
+        '<p>' + q.text + '</p>' +
+        '<div class="print-svg aux-visible">' + getSVG(q.id) + '</div>' +
+        '<p><strong>參考解法：</strong>' + q.solution + '</p>' +
+        '<p><strong>考場提醒：</strong>' + q.reminder + '</p>' +
+        '<div class="print-notes">' +
+          '<p><strong>我一開始直覺想到的做法：</strong>' + (escapeHtml(st.noteIntuition) || "（尚未填寫）") + '</p>' +
+          '<p><strong>這題真正的三段陷阱是：</strong>' + (escapeHtml(st.noteTrap) || "（尚未填寫）") + '</p>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("print-view").innerHTML = html;
+  }
+
+  function renderAll() {
+    renderNav();
+    if (state.tab === "summary") {
+      renderSummary();
+    } else {
+      renderQuestion(state.tab);
+    }
+    renderPrint();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
